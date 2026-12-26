@@ -1,0 +1,18 @@
+{
+  "node": "@callmodal/n8n-nodes-callmodal.callModalTrigger",
+  "nodeVersion": "1",
+  "codexVersion": "1.0",
+  "categories": ["Communication"],
+  "resources": {
+    "credentialDocumentation": [
+      {
+        "url": "https://docs.callmodal.com/quickstart/api-key/"
+      }
+    ],
+    "primaryDocumentation": [
+      {
+        "url": "https://docs.callmodal.com/guides/automation-platforms/"
+      }
+    ]
+  }
+}

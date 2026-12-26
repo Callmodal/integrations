@@ -1,0 +1,8 @@
+[
+  {
+    "name": "call_id",
+    "type": "text",
+    "label": "Call ID",
+    "required": true
+  }
+]

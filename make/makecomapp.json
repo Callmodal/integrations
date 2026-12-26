@@ -1,0 +1,374 @@
+{
+  "fileVersion": 1,
+  "generalCodeFiles": {
+    "base": "general/base.iml.json",
+    "common": null,
+    "readme": "README.md",
+    "groups": "modules/groups.json"
+  },
+  "components": {
+    "connection": {
+      "callmodal": {
+        "label": "CallModal",
+        "connectionType": "basic",
+        "codeFiles": {
+          "communication": "connections/callmodal/callmodal.communication.iml.json",
+          "params": "connections/callmodal/callmodal.params.iml.json"
+        }
+      }
+    },
+    "webhook": {
+      "callCompleted": {
+        "label": "Completed Calls",
+        "webhookType": "web",
+        "connection": "callmodal",
+        "altConnection": null,
+        "codeFiles": {
+          "communication": "webhooks/call-completed/call-completed.communication.iml.json",
+          "params": "webhooks/call-completed/call-completed.params.iml.json",
+          "attach": "webhooks/call-completed/call-completed.attach.iml.json",
+          "detach": "webhooks/call-completed/call-completed.detach.iml.json",
+          "requiredScope": "webhooks/call-completed/call-completed.required-scope.iml.json"
+        }
+      },
+      "callAnalyzed": {
+        "label": "Analyzed Calls",
+        "webhookType": "web",
+        "connection": "callmodal",
+        "altConnection": null,
+        "codeFiles": {
+          "communication": "webhooks/call-analyzed/call-analyzed.communication.iml.json",
+          "params": "webhooks/call-analyzed/call-analyzed.params.iml.json",
+          "attach": "webhooks/call-analyzed/call-analyzed.attach.iml.json",
+          "detach": "webhooks/call-analyzed/call-analyzed.detach.iml.json",
+          "requiredScope": "webhooks/call-analyzed/call-analyzed.required-scope.iml.json"
+        }
+      },
+      "inboundCallStarted": {
+        "label": "Inbound Calls",
+        "webhookType": "web",
+        "connection": "callmodal",
+        "altConnection": null,
+        "codeFiles": {
+          "communication": "webhooks/inbound-call-started/inbound-call-started.communication.iml.json",
+          "params": "webhooks/inbound-call-started/inbound-call-started.params.iml.json",
+          "attach": "webhooks/inbound-call-started/inbound-call-started.attach.iml.json",
+          "detach": "webhooks/inbound-call-started/inbound-call-started.detach.iml.json",
+          "requiredScope": "webhooks/inbound-call-started/inbound-call-started.required-scope.iml.json"
+        }
+      },
+      "voicemailLeft": {
+        "label": "Voicemails",
+        "webhookType": "web",
+        "connection": "callmodal",
+        "altConnection": null,
+        "codeFiles": {
+          "communication": "webhooks/voicemail-left/voicemail-left.communication.iml.json",
+          "params": "webhooks/voicemail-left/voicemail-left.params.iml.json",
+          "attach": "webhooks/voicemail-left/voicemail-left.attach.iml.json",
+          "detach": "webhooks/voicemail-left/voicemail-left.detach.iml.json",
+          "requiredScope": "webhooks/voicemail-left/voicemail-left.required-scope.iml.json"
+        }
+      },
+      "smsReceived": {
+        "label": "Incoming Texts",
+        "webhookType": "web",
+        "connection": "callmodal",
+        "altConnection": null,
+        "codeFiles": {
+          "communication": "webhooks/sms-received/sms-received.communication.iml.json",
+          "params": "webhooks/sms-received/sms-received.params.iml.json",
+          "attach": "webhooks/sms-received/sms-received.attach.iml.json",
+          "detach": "webhooks/sms-received/sms-received.detach.iml.json",
+          "requiredScope": "webhooks/sms-received/sms-received.required-scope.iml.json"
+        }
+      },
+      "batchCompleted": {
+        "label": "Completed Batches",
+        "webhookType": "web",
+        "connection": "callmodal",
+        "altConnection": null,
+        "codeFiles": {
+          "communication": "webhooks/batch-completed/batch-completed.communication.iml.json",
+          "params": "webhooks/batch-completed/batch-completed.params.iml.json",
+          "attach": "webhooks/batch-completed/batch-completed.attach.iml.json",
+          "detach": "webhooks/batch-completed/batch-completed.detach.iml.json",
+          "requiredScope": "webhooks/batch-completed/batch-completed.required-scope.iml.json"
+        }
+      }
+    },
+    "module": {
+      "watchCompletedCalls": {
+        "label": "Watch Completed Calls",
+        "description": "Triggers when a call has ended and its summary, analysis and other post-call processing are finished.",
+        "moduleType": "instant_trigger",
+        "webhook": "callCompleted",
+        "codeFiles": {
+          "communication": "modules/watch-completed-calls/watch-completed-calls.communication.iml.json",
+          "staticParams": "modules/watch-completed-calls/watch-completed-calls.static-params.iml.json",
+          "interface": "modules/watch-completed-calls/watch-completed-calls.interface.iml.json",
+          "samples": "modules/watch-completed-calls/watch-completed-calls.samples.iml.json"
+        }
+      },
+      "watchAnalyzedCalls": {
+        "label": "Watch Analyzed Calls",
+        "description": "Triggers when a call's summary, disposition or analysis results are ready.",
+        "moduleType": "instant_trigger",
+        "webhook": "callAnalyzed",
+        "codeFiles": {
+          "communication": "modules/watch-analyzed-calls/watch-analyzed-calls.communication.iml.json",
+          "staticParams": "modules/watch-analyzed-calls/watch-analyzed-calls.static-params.iml.json",
+          "interface": "modules/watch-analyzed-calls/watch-analyzed-calls.interface.iml.json",
+          "samples": "modules/watch-analyzed-calls/watch-analyzed-calls.samples.iml.json"
+        }
+      },
+      "watchInboundCalls": {
+        "label": "Watch Inbound Calls",
+        "description": "Triggers when someone calls one of your numbers and the agent picks up.",
+        "moduleType": "instant_trigger",
+        "webhook": "inboundCallStarted",
+        "codeFiles": {
+          "communication": "modules/watch-inbound-calls/watch-inbound-calls.communication.iml.json",
+          "staticParams": "modules/watch-inbound-calls/watch-inbound-calls.static-params.iml.json",
+          "interface": "modules/watch-inbound-calls/watch-inbound-calls.interface.iml.json",
+          "samples": "modules/watch-inbound-calls/watch-inbound-calls.samples.iml.json"
+        }
+      },
+      "watchVoicemails": {
+        "label": "Watch Voicemails",
+        "description": "Triggers when a call reaches voicemail and the agent leaves its message.",
+        "moduleType": "instant_trigger",
+        "webhook": "voicemailLeft",
+        "codeFiles": {
+          "communication": "modules/watch-voicemails/watch-voicemails.communication.iml.json",
+          "staticParams": "modules/watch-voicemails/watch-voicemails.static-params.iml.json",
+          "interface": "modules/watch-voicemails/watch-voicemails.interface.iml.json",
+          "samples": "modules/watch-voicemails/watch-voicemails.samples.iml.json"
+        }
+      },
+      "watchIncomingTexts": {
+        "label": "Watch Incoming Texts",
+        "description": "Triggers when someone texts one of your numbers.",
+        "moduleType": "instant_trigger",
+        "webhook": "smsReceived",
+        "codeFiles": {
+          "communication": "modules/watch-incoming-texts/watch-incoming-texts.communication.iml.json",
+          "staticParams": "modules/watch-incoming-texts/watch-incoming-texts.static-params.iml.json",
+          "interface": "modules/watch-incoming-texts/watch-incoming-texts.interface.iml.json",
+          "samples": "modules/watch-incoming-texts/watch-incoming-texts.samples.iml.json"
+        }
+      },
+      "watchCompletedBatches": {
+        "label": "Watch Completed Batches",
+        "description": "Triggers when every call of a batch has been placed or skipped.",
+        "moduleType": "instant_trigger",
+        "webhook": "batchCompleted",
+        "codeFiles": {
+          "communication": "modules/watch-completed-batches/watch-completed-batches.communication.iml.json",
+          "staticParams": "modules/watch-completed-batches/watch-completed-batches.static-params.iml.json",
+          "interface": "modules/watch-completed-batches/watch-completed-batches.interface.iml.json",
+          "samples": "modules/watch-completed-batches/watch-completed-batches.samples.iml.json"
+        }
+      },
+      "pollCompletedCalls": {
+        "label": "Watch Completed Calls (Scheduled)",
+        "description": "Triggers when a call is finished, by checking the 100 newest completed calls on the scenario's schedule instead of receiving a webhook.",
+        "moduleType": "trigger",
+        "connection": "callmodal",
+        "altConnection": null,
+        "codeFiles": {
+          "communication": "modules/poll-completed-calls/poll-completed-calls.communication.iml.json",
+          "epoch": "modules/poll-completed-calls/poll-completed-calls.epoch.iml.json",
+          "staticParams": "modules/poll-completed-calls/poll-completed-calls.static-params.iml.json",
+          "interface": "modules/poll-completed-calls/poll-completed-calls.interface.iml.json",
+          "samples": "modules/poll-completed-calls/poll-completed-calls.samples.iml.json"
+        }
+      },
+      "pollCompletedBatches": {
+        "label": "Watch Completed Batches (Scheduled)",
+        "description": "Triggers when a batch is finished, by checking the 100 newest batches on the scenario's schedule instead of receiving a webhook.",
+        "moduleType": "trigger",
+        "connection": "callmodal",
+        "altConnection": null,
+        "codeFiles": {
+          "communication": "modules/poll-completed-batches/poll-completed-batches.communication.iml.json",
+          "epoch": "modules/poll-completed-batches/poll-completed-batches.epoch.iml.json",
+          "staticParams": "modules/poll-completed-batches/poll-completed-batches.static-params.iml.json",
+          "interface": "modules/poll-completed-batches/poll-completed-batches.interface.iml.json",
+          "samples": "modules/poll-completed-batches/poll-completed-batches.samples.iml.json"
+        }
+      },
+      "sendCall": {
+        "label": "Send a Call",
+        "description": "Places a phone call by an AI agent, now or at a time you choose.",
+        "moduleType": "action",
+        "actionCrud": "create",
+        "connection": "callmodal",
+        "altConnection": null,
+        "codeFiles": {
+          "communication": "modules/send-call/send-call.communication.iml.json",
+          "staticParams": "modules/send-call/send-call.static-params.iml.json",
+          "mappableParams": "modules/send-call/send-call.mappable-params.iml.json",
+          "interface": "modules/send-call/send-call.interface.iml.json",
+          "samples": "modules/send-call/send-call.samples.iml.json"
+        }
+      },
+      "createBatch": {
+        "label": "Create a Batch",
+        "description": "Calls a list of people with the same agent, with pacing and calling hours.",
+        "moduleType": "action",
+        "actionCrud": "create",
+        "connection": "callmodal",
+        "altConnection": null,
+        "codeFiles": {
+          "communication": "modules/create-batch/create-batch.communication.iml.json",
+          "staticParams": "modules/create-batch/create-batch.static-params.iml.json",
+          "mappableParams": "modules/create-batch/create-batch.mappable-params.iml.json",
+          "interface": "modules/create-batch/create-batch.interface.iml.json",
+          "samples": "modules/create-batch/create-batch.samples.iml.json"
+        }
+      },
+      "sendSms": {
+        "label": "Send an SMS",
+        "description": "Sends a text message from one of your numbers.",
+        "moduleType": "action",
+        "actionCrud": "create",
+        "connection": "callmodal",
+        "altConnection": null,
+        "codeFiles": {
+          "communication": "modules/send-sms/send-sms.communication.iml.json",
+          "staticParams": "modules/send-sms/send-sms.static-params.iml.json",
+          "mappableParams": "modules/send-sms/send-sms.mappable-params.iml.json",
+          "interface": "modules/send-sms/send-sms.interface.iml.json",
+          "samples": "modules/send-sms/send-sms.samples.iml.json"
+        }
+      },
+      "stopCall": {
+        "label": "Stop a Call",
+        "description": "Cancels a call that is not answered yet, or hangs up a call in progress.",
+        "moduleType": "action",
+        "actionCrud": "update",
+        "connection": "callmodal",
+        "altConnection": null,
+        "codeFiles": {
+          "communication": "modules/stop-call/stop-call.communication.iml.json",
+          "staticParams": "modules/stop-call/stop-call.static-params.iml.json",
+          "mappableParams": "modules/stop-call/stop-call.mappable-params.iml.json",
+          "interface": "modules/stop-call/stop-call.interface.iml.json",
+          "samples": "modules/stop-call/stop-call.samples.iml.json"
+        }
+      },
+      "addDoNotCallNumber": {
+        "label": "Add a Do-Not-Call Number",
+        "description": "Stops your organization from calling or texting a number.",
+        "moduleType": "action",
+        "actionCrud": "create",
+        "connection": "callmodal",
+        "altConnection": null,
+        "codeFiles": {
+          "communication": "modules/add-do-not-call-number/add-do-not-call-number.communication.iml.json",
+          "staticParams": "modules/add-do-not-call-number/add-do-not-call-number.static-params.iml.json",
+          "mappableParams": "modules/add-do-not-call-number/add-do-not-call-number.mappable-params.iml.json",
+          "interface": "modules/add-do-not-call-number/add-do-not-call-number.interface.iml.json",
+          "samples": "modules/add-do-not-call-number/add-do-not-call-number.samples.iml.json"
+        }
+      },
+      "upsertContactMemory": {
+        "label": "Create or Update a Contact Memory",
+        "description": "Finds or creates a contact's memory and adds what your agents should remember.",
+        "moduleType": "action",
+        "actionCrud": "update",
+        "connection": "callmodal",
+        "altConnection": null,
+        "codeFiles": {
+          "communication": "modules/upsert-contact-memory/upsert-contact-memory.communication.iml.json",
+          "staticParams": "modules/upsert-contact-memory/upsert-contact-memory.static-params.iml.json",
+          "mappableParams": "modules/upsert-contact-memory/upsert-contact-memory.mappable-params.iml.json",
+          "interface": "modules/upsert-contact-memory/upsert-contact-memory.interface.iml.json",
+          "samples": "modules/upsert-contact-memory/upsert-contact-memory.samples.iml.json"
+        }
+      },
+      "getCall": {
+        "label": "Get a Call",
+        "description": "Gets one call by its ID, without its transcript.",
+        "moduleType": "action",
+        "actionCrud": "read",
+        "connection": "callmodal",
+        "altConnection": null,
+        "codeFiles": {
+          "communication": "modules/get-call/get-call.communication.iml.json",
+          "staticParams": "modules/get-call/get-call.static-params.iml.json",
+          "mappableParams": "modules/get-call/get-call.mappable-params.iml.json",
+          "interface": "modules/get-call/get-call.interface.iml.json",
+          "samples": "modules/get-call/get-call.samples.iml.json"
+        }
+      },
+      "getTranscript": {
+        "label": "Get a Transcript",
+        "description": "Gets the transcript of a call.",
+        "moduleType": "action",
+        "actionCrud": "read",
+        "connection": "callmodal",
+        "altConnection": null,
+        "codeFiles": {
+          "communication": "modules/get-transcript/get-transcript.communication.iml.json",
+          "staticParams": "modules/get-transcript/get-transcript.static-params.iml.json",
+          "mappableParams": "modules/get-transcript/get-transcript.mappable-params.iml.json",
+          "interface": "modules/get-transcript/get-transcript.interface.iml.json",
+          "samples": "modules/get-transcript/get-transcript.samples.iml.json"
+        }
+      },
+      "searchCalls": {
+        "label": "Search Calls by Phone Number",
+        "description": "Finds calls to or from a phone number, newest first.",
+        "moduleType": "search",
+        "connection": "callmodal",
+        "altConnection": null,
+        "codeFiles": {
+          "communication": "modules/search-calls/search-calls.communication.iml.json",
+          "staticParams": "modules/search-calls/search-calls.static-params.iml.json",
+          "mappableParams": "modules/search-calls/search-calls.mappable-params.iml.json",
+          "interface": "modules/search-calls/search-calls.interface.iml.json",
+          "samples": "modules/search-calls/search-calls.samples.iml.json"
+        }
+      },
+      "makeApiCall": {
+        "label": "Make an API Call",
+        "description": "Calls any CallModal API endpoint.",
+        "moduleType": "universal",
+        "connection": "callmodal",
+        "altConnection": null,
+        "codeFiles": {
+          "communication": "modules/make-api-call/make-api-call.communication.iml.json",
+          "staticParams": "modules/make-api-call/make-api-call.static-params.iml.json",
+          "mappableParams": "modules/make-api-call/make-api-call.mappable-params.iml.json",
+          "interface": "modules/make-api-call/make-api-call.interface.iml.json",
+          "samples": "modules/make-api-call/make-api-call.samples.iml.json"
+        }
+      }
+    },
+    "rpc": {
+      "listPathways": {
+        "label": "List Pathways",
+        "connection": "callmodal",
+        "altConnection": null,
+        "codeFiles": {
+          "communication": "rpcs/list-pathways/list-pathways.communication.iml.json",
+          "params": "rpcs/list-pathways/list-pathways.params.iml.json"
+        }
+      },
+      "listNumbers": {
+        "label": "List Phone Numbers",
+        "connection": "callmodal",
+        "altConnection": null,
+        "codeFiles": {
+          "communication": "rpcs/list-numbers/list-numbers.communication.iml.json",
+          "params": "rpcs/list-numbers/list-numbers.params.iml.json"
+        }
+      }
+    },
+    "function": {},
+    "endpoint": {}
+  },
+  "origins": []
+}

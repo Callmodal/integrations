@@ -1,0 +1,377 @@
+[
+  {
+    "name": "consent_notice",
+    "type": "banner",
+    "title": "Consent",
+    "text": "You are responsible for consent. Calls with an AI voice to consumers need the person's prior express consent (written consent for marketing), and other telemarketing and recording laws may apply. CallModal refuses numbers on your do-not-call list; it checks single calls against calling hours only when your organization turned that on.",
+    "theme": "light"
+  },
+  {
+    "name": "consent_attestation",
+    "type": "boolean",
+    "label": "Everyone in This Batch Agreed to Be Called",
+    "help": "Your statement to CallModal that every person in the batch gave the consent the law requires. Choose Yes only if it is true: CallModal refuses the batch otherwise, unless your organization turned this check off.",
+    "required": true
+  },
+  {
+    "name": "call_objects",
+    "type": "array",
+    "label": "People to Call",
+    "required": true,
+    "spec": [
+      {
+        "name": "phone_number",
+        "type": "text",
+        "label": "Phone Number",
+        "help": "For example +14155550123.",
+        "required": true
+      },
+      {
+        "name": "external_id",
+        "type": "text",
+        "label": "External ID"
+      },
+      {
+        "name": "request_data",
+        "type": "any",
+        "label": "Variables",
+        "help": "Map a collection with this person's variables."
+      }
+    ]
+  },
+  {
+    "name": "label",
+    "type": "text",
+    "label": "Label",
+    "help": "A name for the batch."
+  },
+  {
+    "name": "runner",
+    "type": "select",
+    "label": "Agent Runs",
+    "required": true,
+    "default": "task",
+    "options": [
+      {
+        "label": "A task in plain language",
+        "value": "task",
+        "nested": [
+          {
+            "name": "task",
+            "type": "text",
+            "label": "Task",
+            "help": "What the agent should do, in plain language. Variables such as {{name}} work.",
+            "multiline": true,
+            "required": true
+          }
+        ]
+      },
+      {
+        "label": "A pathway",
+        "value": "pathway",
+        "nested": [
+          {
+            "name": "pathway_id",
+            "type": "select",
+            "label": "Pathway",
+            "options": "rpc://listPathways",
+            "required": true
+          },
+          {
+            "name": "pathway_version",
+            "type": "text",
+            "label": "Pathway Version",
+            "help": "A version number, production or staging. Empty means production."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "from",
+    "type": "select",
+    "label": "From Number",
+    "help": "One of your voice numbers. Empty uses your organization's default number.",
+    "options": "rpc://listNumbers"
+  },
+  {
+    "name": "voice",
+    "type": "text",
+    "label": "Voice",
+    "help": "A voice name or ID. Empty uses your organization's default voice."
+  },
+  {
+    "name": "first_sentence",
+    "type": "text",
+    "label": "First Sentence",
+    "help": "Spoken word for word when the person answers. Empty lets the agent write it.",
+    "multiline": true
+  },
+  {
+    "name": "max_duration",
+    "type": "number",
+    "label": "Maximum Length (Minutes)",
+    "help": "From 0.5 to 240. Empty means 30."
+  },
+  {
+    "name": "record",
+    "type": "boolean",
+    "label": "Record the Call",
+    "help": "Many places require everyone on the call to agree to recording. You are responsible for that consent; the recording disclosure guard rail announces it."
+  },
+  {
+    "name": "guard_rails",
+    "type": "array",
+    "label": "Compliance Guard Rails",
+    "help": "Added on top of your organization's default guard rails. Which disclosures the law requires for your calls is for you to decide.",
+    "spec": [
+      {
+        "name": "type",
+        "type": "select",
+        "label": "Guard Rail",
+        "required": true,
+        "options": [
+          {
+            "label": "AI disclosure: say early that this is an AI assistant",
+            "value": "tcpa:ai_disclosure"
+          },
+          {
+            "label": "Self introduction: name the business it calls for",
+            "value": "tcpa:self_introduction"
+          },
+          {
+            "label": "Recording disclosure: say the call may be recorded",
+            "value": "tcpa:recording_disclosure"
+          },
+          {
+            "label": "Opt out: act when the person asks not to be contacted",
+            "value": "tcpa:opt_out"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "voicemail",
+    "type": "collection",
+    "label": "Voicemail",
+    "spec": [
+      {
+        "name": "action",
+        "type": "select",
+        "label": "If Voicemail Answers",
+        "help": "Empty means hang up.",
+        "options": [
+          {
+            "label": "Hang up",
+            "value": "hangup"
+          },
+          {
+            "label": "Leave the message below",
+            "value": "leave_message"
+          },
+          {
+            "label": "Keep talking",
+            "value": "ignore"
+          }
+        ]
+      },
+      {
+        "name": "message",
+        "type": "text",
+        "label": "Message",
+        "multiline": true
+      }
+    ]
+  },
+  {
+    "name": "request_data",
+    "type": "array",
+    "label": "Variables",
+    "help": "Values the agent can use as {{name}}.",
+    "spec": [
+      {
+        "name": "key",
+        "type": "text",
+        "label": "Name"
+      },
+      {
+        "name": "value",
+        "type": "text",
+        "label": "Value"
+      }
+    ]
+  },
+  {
+    "name": "analysis_schema",
+    "type": "array",
+    "label": "Data to Extract",
+    "help": "Values read from the transcript after the call.",
+    "spec": [
+      {
+        "name": "key",
+        "type": "text",
+        "label": "Name",
+        "help": "For example demo_booked.",
+        "required": true
+      },
+      {
+        "name": "value",
+        "type": "select",
+        "label": "Type",
+        "required": true,
+        "options": [
+          {
+            "label": "Yes or no",
+            "value": "boolean"
+          },
+          {
+            "label": "Text",
+            "value": "string"
+          },
+          {
+            "label": "Number",
+            "value": "number"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "schedule",
+    "type": "collection",
+    "label": "Schedule",
+    "help": "Without calling windows, calls go out every day from 08:00 to 21:00 in each person's local time. Stricter state rules apply on top.",
+    "spec": [
+      {
+        "name": "start_at",
+        "type": "date",
+        "label": "Start At",
+        "help": "Empty starts right away."
+      },
+      {
+        "name": "end_at",
+        "type": "date",
+        "label": "Stop At",
+        "help": "No new calls are placed after this time."
+      },
+      {
+        "name": "windows",
+        "type": "array",
+        "label": "Calling Windows",
+        "spec": [
+          {
+            "name": "days",
+            "type": "select",
+            "label": "Days",
+            "required": true,
+            "multiple": true,
+            "options": [
+              {
+                "label": "Monday",
+                "value": "mon"
+              },
+              {
+                "label": "Tuesday",
+                "value": "tue"
+              },
+              {
+                "label": "Wednesday",
+                "value": "wed"
+              },
+              {
+                "label": "Thursday",
+                "value": "thu"
+              },
+              {
+                "label": "Friday",
+                "value": "fri"
+              },
+              {
+                "label": "Saturday",
+                "value": "sat"
+              },
+              {
+                "label": "Sunday",
+                "value": "sun"
+              }
+            ]
+          },
+          {
+            "name": "start",
+            "type": "text",
+            "label": "Start",
+            "help": "24-hour time such as 09:00.",
+            "required": true
+          },
+          {
+            "name": "end",
+            "type": "text",
+            "label": "End",
+            "help": "24-hour time such as 19:00.",
+            "required": true
+          }
+        ]
+      },
+      {
+        "name": "timezone_mode",
+        "type": "select",
+        "label": "Whose Clock the Windows Follow",
+        "help": "Empty means each person's local time.",
+        "options": [
+          {
+            "label": "Each person's local time",
+            "value": "callee"
+          },
+          {
+            "label": "The time zone below",
+            "value": "fixed"
+          }
+        ]
+      },
+      {
+        "name": "timezone",
+        "type": "timezone",
+        "label": "Time Zone",
+        "help": "Required for a fixed clock; otherwise used for numbers whose zone is unknown."
+      },
+      {
+        "name": "respect_holidays",
+        "type": "boolean",
+        "label": "Skip US Federal Holidays"
+      },
+      {
+        "name": "max_concurrency",
+        "type": "uinteger",
+        "label": "Calls at Once"
+      },
+      {
+        "name": "calls_per_minute",
+        "type": "uinteger",
+        "label": "Calls per Minute",
+        "help": "From 1 to 6000."
+      }
+    ]
+  },
+  {
+    "name": "dedupe",
+    "type": "boolean",
+    "label": "Skip Repeated Numbers",
+    "help": "Empty means yes.",
+    "advanced": true
+  },
+  {
+    "name": "test_mode",
+    "type": "boolean",
+    "label": "Test Mode",
+    "help": "Check the batch without calling anyone.",
+    "advanced": true
+  },
+  {
+    "name": "idempotency_key",
+    "type": "text",
+    "label": "Idempotency Key",
+    "help": "A value unique to this event, such as a record ID, up to 240 characters. If the module runs again within 24 hours with the same key and input, CallModal returns the first result instead of doing it twice. Empty makes every run a new request.",
+    "advanced": true
+  }
+]

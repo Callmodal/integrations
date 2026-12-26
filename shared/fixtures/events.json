@@ -1,0 +1,205 @@
+{
+  "call.completed": {
+    "id": "evt_0193c5d27a417c3e9b1f2d8e4a6c0f13",
+    "type": "call.completed",
+    "created_at": "2026-10-24T18:22:31.412Z",
+    "org_id": "0193c5d0-1b2c-7d3e-8f40-5a6b7c8d9e0f",
+    "call_id": "0193c5d2-7b1e-7a10-9a52-1f3b0d4e6a77",
+    "batch_id": null,
+    "conversation_id": null,
+    "data": {
+      "analysis": {
+        "demo_booked": true
+      },
+      "analysis_schema": {
+        "demo_booked": "boolean"
+      },
+      "answered_by": "human",
+      "c_id": "0193c5d2-7b1e-7a10-9a52-1f3b0d4e6a77",
+      "call_ended_by": "ASSISTANT",
+      "call_id": "0193c5d2-7b1e-7a10-9a52-1f3b0d4e6a77",
+      "call_length": 2.35,
+      "citations": [],
+      "completed": true,
+      "concatenated_transcript": "assistant: Hi Mike, this is Ava from Acme.\n user: Hi, yes.\n",
+      "corrected_duration": "141",
+      "created_at": "2026-10-24T18:20:01.000000Z",
+      "direction": "outbound",
+      "disposition_tag": "INTERESTED",
+      "end_at": "2026-10-24T18:22:30.000000Z",
+      "end_reason": "agent_end_call",
+      "from": "+14155550999",
+      "guard_rails": [],
+      "inbound": false,
+      "latency": {
+        "avg_llm_ttft_ms": 310,
+        "avg_tts_ttfa_ms": 160,
+        "p50_e2e_ms": 742,
+        "p95_e2e_ms": 1180,
+        "turns": 6
+      },
+      "local_dialing": false,
+      "max_duration": 30,
+      "metadata": {
+        "crm_id": "42"
+      },
+      "org_id": "0193c5d0-11aa-7b20-8c31-5e2f7a9b0c11",
+      "pathway_logs": [],
+      "price": 0.282,
+      "queue_status": "complete",
+      "record": true,
+      "recording_expiration": "2026-10-31T18:25:00.000000Z",
+      "recording_url": "https://cm-recordings.s3.amazonaws.com/0193c5d0/2026/10/0193c5d2.wav?X-Amz-Signature=…",
+      "request_data": {
+        "first_name": "Mike"
+      },
+      "started_at": "2026-10-24T18:20:09.000000Z",
+      "status": "completed",
+      "summary": "The caller booked a demo for Tuesday.",
+      "test_call": false,
+      "to": "+14155550123",
+      "transcripts": [
+        {
+          "created_at": "2026-10-24T18:22:31.412000Z",
+          "end_ms": 2310,
+          "id": 1,
+          "interrupted": false,
+          "start_ms": 420,
+          "text": "Hi Mike, this is Ava from Acme.",
+          "user": "assistant"
+        },
+        {
+          "created_at": "2026-10-24T18:22:31.412000Z",
+          "end_ms": 3550,
+          "id": 2,
+          "interrupted": false,
+          "start_ms": 2900,
+          "text": "Hi, yes.",
+          "user": "user"
+        }
+      ],
+      "transfer_duration": 0,
+      "variables": {
+        "call_id": "0193c5d2-7b1e-7a10-9a52-1f3b0d4e6a77",
+        "first_name": "Mike",
+        "now_utc": "2026-10-24T18:20:09Z"
+      },
+      "warm_transfer_calls": []
+    }
+  },
+  "call.analysis_ready": {
+    "id": "evt_0193c5d27a417c3e9b1f2d8e4a6c0f14",
+    "type": "call.analysis_ready",
+    "created_at": "2026-10-24T18:22:31.412Z",
+    "org_id": "0193c5d0-1b2c-7d3e-8f40-5a6b7c8d9e0f",
+    "call_id": "0193c5d2-7b1e-7a10-9a52-1f3b0d4e6a77",
+    "batch_id": null,
+    "conversation_id": null,
+    "data": {
+      "call_id": "0193c5d2-7b1e-7a10-9a52-1f3b0d4e6a77",
+      "category": "call",
+      "level": "info",
+      "message": "Post-call analysis is ready.",
+      "data": {
+        "summary": "The caller booked a demo for Tuesday.",
+        "disposition_tag": "INTERESTED",
+        "analysis": {
+          "demo_booked": true
+        },
+        "analysis_schema": {
+          "demo_booked": "boolean"
+        }
+      },
+      "seq": 57,
+      "created_at": "2026-10-24T18:22:31.412Z",
+      "metadata": {
+        "crm_id": "42"
+      }
+    }
+  },
+  "call.started": {
+    "id": "evt_0193c5d27a417c3e9b1f2d8e4a6c0f15",
+    "type": "call.started",
+    "created_at": "2026-10-24T18:22:31.412Z",
+    "org_id": "0193c5d0-1b2c-7d3e-8f40-5a6b7c8d9e0f",
+    "call_id": "0193c5d2-7b1e-7a10-9a52-1f3b0d4e6a77",
+    "batch_id": null,
+    "conversation_id": null,
+    "data": {
+      "call_id": "0193c5d2-7b1e-7a10-9a52-1f3b0d4e6a77",
+      "category": "call",
+      "level": "info",
+      "message": "Call started",
+      "data": {
+        "direction": "inbound"
+      },
+      "seq": 57,
+      "created_at": "2026-10-24T18:22:31.412Z",
+      "metadata": {
+        "crm_id": "42"
+      }
+    }
+  },
+  "call.voicemail": {
+    "id": "evt_0193c5d27a417c3e9b1f2d8e4a6c0f16",
+    "type": "call.voicemail",
+    "created_at": "2026-10-24T18:22:31.412Z",
+    "org_id": "0193c5d0-1b2c-7d3e-8f40-5a6b7c8d9e0f",
+    "call_id": "0193c5d2-7b1e-7a10-9a52-1f3b0d4e6a77",
+    "batch_id": null,
+    "conversation_id": null,
+    "data": {
+      "call_id": "0193c5d2-7b1e-7a10-9a52-1f3b0d4e6a77",
+      "category": "voicemail",
+      "level": "info",
+      "message": "Voicemail detected",
+      "data": {
+        "action": "leave_message",
+        "trigger": "amd"
+      },
+      "seq": 57,
+      "created_at": "2026-10-24T18:22:31.412Z",
+      "metadata": {
+        "crm_id": "42"
+      }
+    }
+  },
+  "sms.received": {
+    "id": "evt_0193c5d27a417c3e9b1f2d8e4a6c0f17",
+    "type": "sms.received",
+    "created_at": "2026-10-24T18:22:31.412Z",
+    "org_id": "0193c5d0-1b2c-7d3e-8f40-5a6b7c8d9e0f",
+    "call_id": null,
+    "batch_id": null,
+    "conversation_id": "0193b0a4-6f1e-7c3a-9a51-2f0d7c1e5b10",
+    "data": {
+      "message_id": "0193b0a4-6f20-7b11-8c40-6d2e1f3a9b77",
+      "direction": "inbound",
+      "status": "received",
+      "segments": 1,
+      "error": null
+    }
+  },
+  "batch.completed": {
+    "id": "evt_0193c5d27a417c3e9b1f2d8e4a6c0f18",
+    "type": "batch.completed",
+    "created_at": "2026-10-24T18:22:31.412Z",
+    "org_id": "0193c5d0-1b2c-7d3e-8f40-5a6b7c8d9e0f",
+    "call_id": null,
+    "batch_id": "0193c5d4-3d4e-7f50-8b62-7c8d9e0f1a2b",
+    "conversation_id": null,
+    "data": {
+      "batch_id": "0193c5d4-3d4e-7f50-8b62-7c8d9e0f1a2b",
+      "calls_completed": 1200,
+      "calls_dispatched": 1200,
+      "calls_failed": 39,
+      "calls_successful": 1161,
+      "calls_total": 1200,
+      "created_at": "2026-10-24T17:58:00.000Z",
+      "phase": "batch.completed",
+      "status": "completed",
+      "updated_at": "2026-10-24T18:22:31.412Z",
+      "completed_at": "2026-10-24T18:22:31.412Z"
+    }
+  }
+}

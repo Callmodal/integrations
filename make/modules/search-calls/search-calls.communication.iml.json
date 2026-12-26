@@ -1,0 +1,19 @@
+{
+  "url": "/v1/calls",
+  "method": "GET",
+  "qs": {
+    "{{...}}": "{{pick(parameters, 'to_number', 'from_number')}}",
+    "limit": 100
+  },
+  "pagination": {
+    "qs": {
+      "cursor": "{{body.next_cursor}}"
+    },
+    "condition": "{{length(body.next_cursor) > 0}}"
+  },
+  "response": {
+    "limit": "{{parameters.limit}}",
+    "iterate": "{{body.calls}}",
+    "output": "{{item}}"
+  }
+}

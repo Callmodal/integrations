@@ -1,0 +1,20 @@
+{
+  "url": "https://api.callmodal.com/v1/me",
+  "method": "GET",
+  "headers": {
+    "authorization": "Bearer {{parameters.apiKey}}"
+  },
+  "response": {
+    "error": {
+      "message": "[{{statusCode}}] {{body.errors[1].error}}: {{body.errors[1].message}} (request {{body.request_id}})",
+      "type": "InvalidAccessTokenError"
+    },
+    "metadata": {
+      "type": "text",
+      "value": "{{body.data.org.name}} ({{body.data.api_key.prefix}})"
+    }
+  },
+  "log": {
+    "sanitize": ["request.headers.authorization"]
+  }
+}

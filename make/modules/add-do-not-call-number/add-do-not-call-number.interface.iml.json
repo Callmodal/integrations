@@ -1,0 +1,32 @@
+[
+  {
+    "name": "id",
+    "type": "text",
+    "label": "Entry ID"
+  },
+  {
+    "name": "phone_number",
+    "type": "text",
+    "label": "Phone Number"
+  },
+  {
+    "name": "reason",
+    "type": "text",
+    "label": "Reason"
+  },
+  {
+    "name": "source",
+    "type": "text",
+    "label": "Source"
+  },
+  {
+    "name": "expires_at",
+    "type": "date",
+    "label": "Expires At"
+  },
+  {
+    "name": "created_at",
+    "type": "date",
+    "label": "Created At"
+  }
+]

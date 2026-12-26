@@ -1,0 +1,8 @@
+{
+  "source": "apps/docs/docs/guides/webhooks.md, Verify signatures",
+  "secret": "whsec_test",
+  "timestamp": 1700000000,
+  "body": "{\"a\":1}",
+  "x_cm_signature": "t=1700000000,v1=38877139021993b830af32feea6e18a8da83eb2f6e49ee50bd9e4cf4ca4d3789",
+  "x_webhook_signature": "51426af50a41dd7ff2cd3f116594734766d4018d15d6fb07169aee5d2959adf5"
+}

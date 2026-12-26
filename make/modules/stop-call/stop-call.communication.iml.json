@@ -1,0 +1,12 @@
+{
+  "url": "/v1/calls/{{encodeURL(parameters.call_id)}}/stop",
+  "method": "POST",
+  "body": null,
+  "response": {
+    "output": {
+      "call_id": "{{parameters.call_id}}",
+      "status": "{{body.status}}",
+      "message": "{{body.message}}"
+    }
+  }
+}

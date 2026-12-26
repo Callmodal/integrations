@@ -1,0 +1,52 @@
+[
+  {
+    "name": "event_id",
+    "type": "text",
+    "label": "Event ID"
+  },
+  {
+    "name": "event_type",
+    "type": "text",
+    "label": "Event Type"
+  },
+  {
+    "name": "event_created_at",
+    "type": "date",
+    "label": "Event Time"
+  },
+  {
+    "name": "message_id",
+    "type": "text",
+    "label": "Message ID"
+  },
+  {
+    "name": "conversation_id",
+    "type": "text",
+    "label": "Conversation ID"
+  },
+  {
+    "name": "from",
+    "type": "text",
+    "label": "From"
+  },
+  {
+    "name": "to",
+    "type": "text",
+    "label": "To"
+  },
+  {
+    "name": "body",
+    "type": "text",
+    "label": "Text"
+  },
+  {
+    "name": "body_available",
+    "type": "boolean",
+    "label": "Text Available"
+  },
+  {
+    "name": "metadata",
+    "type": "collection",
+    "label": "Metadata"
+  }
+]

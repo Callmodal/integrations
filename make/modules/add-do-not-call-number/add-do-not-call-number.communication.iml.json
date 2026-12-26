@@ -1,0 +1,11 @@
+{
+  "url": "/v1/dnc",
+  "method": "POST",
+  "headers": {
+    "idempotency-key": "{{ifempty(parameters.idempotency_key, 'make-' + sha256(toString(now) + createJSON(parameters)))}}"
+  },
+  "body": "{{pick(parameters, 'phone_number', 'reason', 'expires_at')}}",
+  "response": {
+    "output": "{{body.data}}"
+  }
+}

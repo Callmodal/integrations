@@ -1,0 +1,18 @@
+{
+  "url": "/v2/batches/list",
+  "method": "GET",
+  "qs": {
+    "take": 100
+  },
+  "response": {
+    "limit": 100,
+    "iterate": {
+      "container": "{{body.batches}}",
+      "condition": "{{item.status = 'completed'}}"
+    },
+    "output": {
+      "label": "{{ifempty(item.label, item.batch_id)}}",
+      "date": "{{item.completed_at}}"
+    }
+  }
+}

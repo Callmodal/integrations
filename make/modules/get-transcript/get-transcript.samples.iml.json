@@ -1,0 +1,24 @@
+{
+  "call_id": "0193c5d2-7b1e-7a10-9a52-1f3b0d4e6a77",
+  "concatenated_transcript": "assistant: Hi Mike, this is Ava from Acme.\n user: Hi, yes.\n",
+  "transcripts": [
+    {
+      "created_at": "2026-10-24T18:22:31.412000Z",
+      "end_ms": 2310,
+      "id": 1,
+      "interrupted": false,
+      "start_ms": 420,
+      "text": "Hi Mike, this is Ava from Acme.",
+      "user": "assistant"
+    },
+    {
+      "created_at": "2026-10-24T18:22:31.412000Z",
+      "end_ms": 3550,
+      "id": 2,
+      "interrupted": false,
+      "start_ms": 2900,
+      "text": "Hi, yes.",
+      "user": "user"
+    }
+  ]
+}

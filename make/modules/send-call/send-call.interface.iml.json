@@ -1,0 +1,22 @@
+[
+  {
+    "name": "call_id",
+    "type": "text",
+    "label": "Call ID"
+  },
+  {
+    "name": "status",
+    "type": "text",
+    "label": "Status"
+  },
+  {
+    "name": "message",
+    "type": "text",
+    "label": "Message"
+  },
+  {
+    "name": "scheduled_for",
+    "type": "date",
+    "label": "Scheduled For"
+  }
+]

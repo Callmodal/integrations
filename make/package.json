@@ -1,0 +1,11 @@
+{
+  "name": "callmodal-make",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CallModal custom app for Make, in the local project format of the Make Apps SDK",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\""
+  }
+}

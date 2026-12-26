@@ -1,0 +1,10 @@
+[
+  {
+    "name": "apiKey",
+    "type": "password",
+    "label": "API Key",
+    "help": "Create a key in the CallModal dashboard under Settings → API keys. It needs the org:read scope for this connection test, plus the scopes of the modules you use.",
+    "required": true,
+    "editable": true
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "url": "/v1/calls",
+  "method": "POST",
+  "headers": {
+    "idempotency-key": "{{ifempty(parameters.idempotency_key, 'make-' + sha256(toString(now) + createJSON(parameters)))}}"
+  },
+  "body": {
+    "{{...}}": "{{pick(parameters, 'phone_number', 'task', 'pathway_id', 'pathway_version', 'from', 'voice', 'first_sentence', 'max_duration', 'record', 'guard_rails', 'voicemail', 'persona_id', 'agent_id', 'language', 'wait_for_greeting', 'transfer_phone_number', 'start_time', 'timezone', 'external_id', 'summary_prompt', 'dispositions', 'memory_enabled', 'test_mode')}}",
+    "request_data": "{{toCollection(parameters.request_data, 'key', 'value')}}",
+    "metadata": "{{toCollection(parameters.metadata, 'key', 'value')}}",
+    "analysis_schema": "{{toCollection(parameters.analysis_schema, 'key', 'value')}}"
+  },
+  "response": {
+    "output": "{{body}}"
+  }
+}

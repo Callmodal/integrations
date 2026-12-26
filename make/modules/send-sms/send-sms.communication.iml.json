@@ -1,0 +1,16 @@
+{
+  "url": "/v1/sms/send",
+  "method": "POST",
+  "headers": {
+    "idempotency-key": "{{ifempty(parameters.idempotency_key, 'make-' + sha256(toString(now) + createJSON(parameters)))}}"
+  },
+  "body": {
+    "{{...}}": "{{pick(parameters, 'user_number', 'agent_number', 'agent_message', 'objective', 'pathway_id', 'media_urls', 'new_conversation')}}",
+    "channel": "{{if(length(parameters.media_urls) > 0, 'mms', 'sms')}}",
+    "request_data": "{{toCollection(parameters.request_data, 'key', 'value')}}",
+    "metadata": "{{toCollection(parameters.metadata, 'key', 'value')}}"
+  },
+  "response": {
+    "output": "{{body.data}}"
+  }
+}

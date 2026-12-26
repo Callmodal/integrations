@@ -1,0 +1,33 @@
+[
+  {
+    "label": "Calls",
+    "modules": [
+      "watchCompletedCalls",
+      "watchAnalyzedCalls",
+      "watchInboundCalls",
+      "watchVoicemails",
+      "pollCompletedCalls",
+      "sendCall",
+      "stopCall",
+      "getCall",
+      "getTranscript",
+      "searchCalls"
+    ]
+  },
+  {
+    "label": "Batches",
+    "modules": ["watchCompletedBatches", "pollCompletedBatches", "createBatch"]
+  },
+  {
+    "label": "SMS",
+    "modules": ["watchIncomingTexts", "sendSms"]
+  },
+  {
+    "label": "Contacts",
+    "modules": ["addDoNotCallNumber", "upsertContactMemory"]
+  },
+  {
+    "label": "Other",
+    "modules": ["makeApiCall"]
+  }
+]

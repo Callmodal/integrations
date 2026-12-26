@@ -1,0 +1,4 @@
+{
+  "condition": "{{body.type = 'call.completed' && body.data.test != true}}",
+  "output": "{{body}}"
+}

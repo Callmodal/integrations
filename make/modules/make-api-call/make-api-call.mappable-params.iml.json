@@ -1,0 +1,91 @@
+[
+  {
+    "name": "consent_notice",
+    "type": "banner",
+    "title": "Consent",
+    "text": "You are responsible for consent when you call or text people through this module.",
+    "theme": "light"
+  },
+  {
+    "name": "url",
+    "type": "text",
+    "label": "URL",
+    "help": "A path relative to https://api.callmodal.com/, for example v1/calls. See https://docs.callmodal.com for all endpoints.",
+    "required": true
+  },
+  {
+    "name": "method",
+    "type": "select",
+    "label": "Method",
+    "required": true,
+    "default": "GET",
+    "options": [
+      {
+        "label": "GET",
+        "value": "GET"
+      },
+      {
+        "label": "POST",
+        "value": "POST"
+      },
+      {
+        "label": "PUT",
+        "value": "PUT"
+      },
+      {
+        "label": "PATCH",
+        "value": "PATCH"
+      },
+      {
+        "label": "DELETE",
+        "value": "DELETE"
+      }
+    ]
+  },
+  {
+    "name": "headers",
+    "type": "array",
+    "label": "Headers",
+    "help": "The authorization header is added for you.",
+    "spec": [
+      {
+        "name": "key",
+        "type": "text",
+        "label": "Name"
+      },
+      {
+        "name": "value",
+        "type": "text",
+        "label": "Value"
+      }
+    ],
+    "default": [
+      {
+        "key": "Content-Type",
+        "value": "application/json"
+      }
+    ]
+  },
+  {
+    "name": "qs",
+    "type": "array",
+    "label": "Query String",
+    "spec": [
+      {
+        "name": "key",
+        "type": "text",
+        "label": "Name"
+      },
+      {
+        "name": "value",
+        "type": "text",
+        "label": "Value"
+      }
+    ]
+  },
+  {
+    "name": "body",
+    "type": "any",
+    "label": "Body"
+  }
+]

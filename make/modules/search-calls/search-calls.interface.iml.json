@@ -1,0 +1,154 @@
+[
+  {
+    "name": "call_id",
+    "type": "text",
+    "label": "Call ID"
+  },
+  {
+    "name": "direction",
+    "type": "text",
+    "label": "Direction"
+  },
+  {
+    "name": "inbound",
+    "type": "boolean",
+    "label": "Inbound"
+  },
+  {
+    "name": "status",
+    "type": "text",
+    "label": "Status"
+  },
+  {
+    "name": "completed",
+    "type": "boolean",
+    "label": "Completed"
+  },
+  {
+    "name": "to",
+    "type": "text",
+    "label": "To"
+  },
+  {
+    "name": "from",
+    "type": "text",
+    "label": "From"
+  },
+  {
+    "name": "created_at",
+    "type": "date",
+    "label": "Created At"
+  },
+  {
+    "name": "started_at",
+    "type": "date",
+    "label": "Started At"
+  },
+  {
+    "name": "end_at",
+    "type": "date",
+    "label": "Ended At"
+  },
+  {
+    "name": "call_length",
+    "type": "number",
+    "label": "Length (Minutes)"
+  },
+  {
+    "name": "answered_by",
+    "type": "text",
+    "label": "Answered By"
+  },
+  {
+    "name": "call_ended_by",
+    "type": "text",
+    "label": "Ended By"
+  },
+  {
+    "name": "end_reason",
+    "type": "text",
+    "label": "End Reason"
+  },
+  {
+    "name": "error_message",
+    "type": "text",
+    "label": "Error Message"
+  },
+  {
+    "name": "disposition_tag",
+    "type": "text",
+    "label": "Disposition"
+  },
+  {
+    "name": "summary",
+    "type": "text",
+    "label": "Summary"
+  },
+  {
+    "name": "recording_url",
+    "type": "url",
+    "label": "Recording URL"
+  },
+  {
+    "name": "price",
+    "type": "number",
+    "label": "Price"
+  },
+  {
+    "name": "external_id",
+    "type": "text",
+    "label": "External ID"
+  },
+  {
+    "name": "batch_id",
+    "type": "text",
+    "label": "Batch ID"
+  },
+  {
+    "name": "pathway_id",
+    "type": "text",
+    "label": "Pathway ID"
+  },
+  {
+    "name": "persona_id",
+    "type": "text",
+    "label": "Persona ID"
+  },
+  {
+    "name": "agent_id",
+    "type": "text",
+    "label": "Agent ID"
+  },
+  {
+    "name": "metadata",
+    "type": "collection",
+    "label": "Metadata"
+  },
+  {
+    "name": "request_data",
+    "type": "collection",
+    "label": "Variables Sent"
+  },
+  {
+    "name": "voicemail",
+    "type": "collection",
+    "label": "Voicemail",
+    "spec": [
+      {
+        "name": "detected",
+        "type": "boolean",
+        "label": "Detected"
+      },
+      {
+        "name": "action_taken",
+        "type": "text",
+        "label": "Action Taken"
+      },
+      {
+        "name": "message_left",
+        "type": "boolean",
+        "label": "Message Left"
+      }
+    ]
+  }
+]

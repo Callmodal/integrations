@@ -1,0 +1,21 @@
+{
+  "url": "/v2/batches/list",
+  "method": "GET",
+  "qs": {
+    "take": 100
+  },
+  "response": {
+    "limit": "{{parameters.limit}}",
+    "iterate": {
+      "container": "{{body.batches}}",
+      "condition": "{{item.status = 'completed'}}"
+    },
+    "trigger": {
+      "type": "date",
+      "order": "unordered",
+      "id": "{{item.batch_id}}",
+      "date": "{{item.completed_at}}"
+    },
+    "output": "{{item}}"
+  }
+}

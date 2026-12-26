@@ -1,0 +1,19 @@
+{
+  "url": "/v1/calls",
+  "method": "GET",
+  "qs": {
+    "completed": true,
+    "limit": 100
+  },
+  "response": {
+    "limit": "{{parameters.limit}}",
+    "iterate": "{{body.calls}}",
+    "trigger": {
+      "type": "date",
+      "order": "unordered",
+      "id": "{{item.call_id}}",
+      "date": "{{ifempty(item.end_at, item.created_at)}}"
+    },
+    "output": "{{item}}"
+  }
+}

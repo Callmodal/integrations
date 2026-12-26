@@ -1,0 +1,329 @@
+[
+  {
+    "name": "consent_notice",
+    "type": "banner",
+    "title": "Consent",
+    "text": "You are responsible for consent. Calls with an AI voice to consumers need the person's prior express consent (written consent for marketing), and other telemarketing and recording laws may apply. CallModal refuses numbers on your do-not-call list; it checks single calls against calling hours only when your organization turned that on.",
+    "theme": "light"
+  },
+  {
+    "name": "phone_number",
+    "type": "text",
+    "label": "Phone Number",
+    "help": "The number to call in E.164 form, for example +14155550123. Call only people who agreed to be called.",
+    "required": true
+  },
+  {
+    "name": "runner",
+    "type": "select",
+    "label": "Agent Runs",
+    "required": true,
+    "default": "task",
+    "options": [
+      {
+        "label": "A task in plain language",
+        "value": "task",
+        "nested": [
+          {
+            "name": "task",
+            "type": "text",
+            "label": "Task",
+            "help": "What the agent should do, in plain language. Variables such as {{name}} work.",
+            "multiline": true,
+            "required": true
+          }
+        ]
+      },
+      {
+        "label": "A pathway",
+        "value": "pathway",
+        "nested": [
+          {
+            "name": "pathway_id",
+            "type": "select",
+            "label": "Pathway",
+            "options": "rpc://listPathways",
+            "required": true
+          },
+          {
+            "name": "pathway_version",
+            "type": "text",
+            "label": "Pathway Version",
+            "help": "A version number, production or staging. Empty means production."
+          }
+        ]
+      },
+      {
+        "label": "A persona",
+        "value": "persona",
+        "nested": [
+          {
+            "name": "persona_id",
+            "type": "text",
+            "label": "Persona ID",
+            "required": true
+          }
+        ]
+      },
+      {
+        "label": "An agent",
+        "value": "agent",
+        "nested": [
+          {
+            "name": "agent_id",
+            "type": "text",
+            "label": "Agent ID",
+            "required": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "from",
+    "type": "select",
+    "label": "From Number",
+    "help": "One of your voice numbers. Empty uses your organization's default number.",
+    "options": "rpc://listNumbers"
+  },
+  {
+    "name": "voice",
+    "type": "text",
+    "label": "Voice",
+    "help": "A voice name or ID. Empty uses your organization's default voice."
+  },
+  {
+    "name": "first_sentence",
+    "type": "text",
+    "label": "First Sentence",
+    "help": "Spoken word for word when the person answers. Empty lets the agent write it.",
+    "multiline": true
+  },
+  {
+    "name": "max_duration",
+    "type": "number",
+    "label": "Maximum Length (Minutes)",
+    "help": "From 0.5 to 240. Empty means 30."
+  },
+  {
+    "name": "record",
+    "type": "boolean",
+    "label": "Record the Call",
+    "help": "Many places require everyone on the call to agree to recording. You are responsible for that consent; the recording disclosure guard rail announces it."
+  },
+  {
+    "name": "guard_rails",
+    "type": "array",
+    "label": "Compliance Guard Rails",
+    "help": "Added on top of your organization's default guard rails. Which disclosures the law requires for your calls is for you to decide.",
+    "spec": [
+      {
+        "name": "type",
+        "type": "select",
+        "label": "Guard Rail",
+        "required": true,
+        "options": [
+          {
+            "label": "AI disclosure: say early that this is an AI assistant",
+            "value": "tcpa:ai_disclosure"
+          },
+          {
+            "label": "Self introduction: name the business it calls for",
+            "value": "tcpa:self_introduction"
+          },
+          {
+            "label": "Recording disclosure: say the call may be recorded",
+            "value": "tcpa:recording_disclosure"
+          },
+          {
+            "label": "Opt out: act when the person asks not to be contacted",
+            "value": "tcpa:opt_out"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "voicemail",
+    "type": "collection",
+    "label": "Voicemail",
+    "spec": [
+      {
+        "name": "action",
+        "type": "select",
+        "label": "If Voicemail Answers",
+        "help": "Empty means hang up.",
+        "options": [
+          {
+            "label": "Hang up",
+            "value": "hangup"
+          },
+          {
+            "label": "Leave the message below",
+            "value": "leave_message"
+          },
+          {
+            "label": "Keep talking",
+            "value": "ignore"
+          }
+        ]
+      },
+      {
+        "name": "message",
+        "type": "text",
+        "label": "Message",
+        "multiline": true
+      }
+    ]
+  },
+  {
+    "name": "request_data",
+    "type": "array",
+    "label": "Variables",
+    "help": "Values the agent can use as {{name}}.",
+    "spec": [
+      {
+        "name": "key",
+        "type": "text",
+        "label": "Name"
+      },
+      {
+        "name": "value",
+        "type": "text",
+        "label": "Value"
+      }
+    ]
+  },
+  {
+    "name": "analysis_schema",
+    "type": "array",
+    "label": "Data to Extract",
+    "help": "Values read from the transcript after the call.",
+    "spec": [
+      {
+        "name": "key",
+        "type": "text",
+        "label": "Name",
+        "help": "For example demo_booked.",
+        "required": true
+      },
+      {
+        "name": "value",
+        "type": "select",
+        "label": "Type",
+        "required": true,
+        "options": [
+          {
+            "label": "Yes or no",
+            "value": "boolean"
+          },
+          {
+            "label": "Text",
+            "value": "string"
+          },
+          {
+            "label": "Number",
+            "value": "number"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "start_time",
+    "type": "date",
+    "label": "Start Time",
+    "help": "At most 90 days ahead. Empty calls now."
+  },
+  {
+    "name": "timezone",
+    "type": "timezone",
+    "label": "Time Zone",
+    "help": "Used for calling windows and {{now}}."
+  },
+  {
+    "name": "language",
+    "type": "text",
+    "label": "Language",
+    "help": "A language code such as en or es.",
+    "advanced": true
+  },
+  {
+    "name": "wait_for_greeting",
+    "type": "boolean",
+    "label": "Wait for a Greeting",
+    "help": "Stay silent until the person speaks.",
+    "advanced": true
+  },
+  {
+    "name": "transfer_phone_number",
+    "type": "text",
+    "label": "Transfer Number",
+    "help": "Where a task agent may transfer the call.",
+    "advanced": true
+  },
+  {
+    "name": "external_id",
+    "type": "text",
+    "label": "External ID",
+    "help": "Your own ID for this call, up to 256 characters.",
+    "advanced": true
+  },
+  {
+    "name": "metadata",
+    "type": "array",
+    "label": "Metadata",
+    "help": "Returned with the call. The agent never sees it.",
+    "spec": [
+      {
+        "name": "key",
+        "type": "text",
+        "label": "Name"
+      },
+      {
+        "name": "value",
+        "type": "text",
+        "label": "Value"
+      }
+    ],
+    "advanced": true
+  },
+  {
+    "name": "summary_prompt",
+    "type": "text",
+    "label": "Summary Instructions",
+    "multiline": true,
+    "advanced": true
+  },
+  {
+    "name": "dispositions",
+    "type": "array",
+    "label": "Dispositions",
+    "help": "Tags to choose from after the call, in capitals, for example INTERESTED.",
+    "spec": {
+      "type": "text"
+    },
+    "advanced": true
+  },
+  {
+    "name": "memory_enabled",
+    "type": "boolean",
+    "label": "Use Contact Memory",
+    "help": "Load what CallModal remembers about this person and update it after the call.",
+    "advanced": true
+  },
+  {
+    "name": "test_mode",
+    "type": "boolean",
+    "label": "Test Mode",
+    "help": "Call the simulator instead of a real phone. Works with test keys only.",
+    "advanced": true
+  },
+  {
+    "name": "idempotency_key",
+    "type": "text",
+    "label": "Idempotency Key",
+    "help": "A value unique to this event, such as a record ID, up to 240 characters. If the module runs again within 24 hours with the same key and input, CallModal returns the first result instead of doing it twice. Empty makes every run a new request.",
+    "advanced": true
+  }
+]

@@ -1,0 +1,103 @@
+[
+  {
+    "name": "consent_notice",
+    "type": "banner",
+    "title": "Consent",
+    "text": "You are responsible for consent. Text only people who agreed to receive messages from you. Numbers on your do-not-call list, including people who replied STOP, are refused. US numbers need an active 10DLC campaign or toll-free verification.",
+    "theme": "light"
+  },
+  {
+    "name": "user_number",
+    "type": "text",
+    "label": "To Number",
+    "help": "In E.164 form, for example +14155550123.",
+    "required": true
+  },
+  {
+    "name": "agent_number",
+    "type": "select",
+    "label": "From Number",
+    "help": "One of your numbers that can text.",
+    "options": "rpc://listNumbers",
+    "required": true
+  },
+  {
+    "name": "agent_message",
+    "type": "text",
+    "label": "Message",
+    "help": "Up to 1,600 characters.",
+    "multiline": true,
+    "required": true
+  },
+  {
+    "name": "objective",
+    "type": "text",
+    "label": "Reply Instructions",
+    "help": "How the agent should answer replies. Use this or a pathway, not both. With neither, the number's own SMS settings decide.",
+    "multiline": true
+  },
+  {
+    "name": "pathway_id",
+    "type": "select",
+    "label": "Reply Pathway",
+    "options": "rpc://listPathways"
+  },
+  {
+    "name": "media_urls",
+    "type": "array",
+    "label": "Media URLs",
+    "help": "Up to 10 public links. Adding any sends an MMS.",
+    "spec": {
+      "type": "url"
+    }
+  },
+  {
+    "name": "new_conversation",
+    "type": "boolean",
+    "label": "Start a New Conversation",
+    "help": "Close the open conversation with this person first."
+  },
+  {
+    "name": "request_data",
+    "type": "array",
+    "label": "Variables",
+    "help": "Values the agent can use as {{name}}.",
+    "spec": [
+      {
+        "name": "key",
+        "type": "text",
+        "label": "Name"
+      },
+      {
+        "name": "value",
+        "type": "text",
+        "label": "Value"
+      }
+    ]
+  },
+  {
+    "name": "metadata",
+    "type": "array",
+    "label": "Metadata",
+    "help": "Stored on the conversation.",
+    "spec": [
+      {
+        "name": "key",
+        "type": "text",
+        "label": "Name"
+      },
+      {
+        "name": "value",
+        "type": "text",
+        "label": "Value"
+      }
+    ]
+  },
+  {
+    "name": "idempotency_key",
+    "type": "text",
+    "label": "Idempotency Key",
+    "help": "A value unique to this event, such as a record ID, up to 240 characters. If the module runs again within 24 hours with the same key and input, CallModal returns the first result instead of doing it twice. Empty makes every run a new request.",
+    "advanced": true
+  }
+]

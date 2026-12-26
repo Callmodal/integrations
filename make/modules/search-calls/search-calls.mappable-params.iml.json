@@ -1,0 +1,44 @@
+[
+  {
+    "name": "side",
+    "type": "select",
+    "label": "Match",
+    "required": true,
+    "default": "to",
+    "options": [
+      {
+        "label": "Calls to a number",
+        "value": "to",
+        "nested": [
+          {
+            "name": "to_number",
+            "type": "text",
+            "label": "Phone Number",
+            "help": "In E.164 form, for example +14155550123.",
+            "required": true
+          }
+        ]
+      },
+      {
+        "label": "Calls from a number",
+        "value": "from",
+        "nested": [
+          {
+            "name": "from_number",
+            "type": "text",
+            "label": "Phone Number",
+            "help": "In E.164 form, for example +14155550123.",
+            "required": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "limit",
+    "type": "uinteger",
+    "label": "Limit",
+    "help": "The most calls to return. Empty returns all.",
+    "default": 10
+  }
+]

@@ -1,0 +1,7 @@
+{
+  "url": "/v1/calls/{{encodeURL(parameters.call_id)}}",
+  "method": "GET",
+  "response": {
+    "output": "{{omit(body, 'transcripts', 'concatenated_transcript', 'pathway_logs')}}"
+  }
+}

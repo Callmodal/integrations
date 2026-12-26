@@ -1,0 +1,4 @@
+{
+  "condition": "{{body.type = 'call.started' && body.data.test != true && body.data.data.direction = 'inbound'}}",
+  "output": "{{body}}"
+}

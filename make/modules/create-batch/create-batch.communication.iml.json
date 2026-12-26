@@ -1,0 +1,19 @@
+{
+  "url": "/v2/batches/create",
+  "method": "POST",
+  "headers": {
+    "idempotency-key": "{{ifempty(parameters.idempotency_key, 'make-' + sha256(toString(now) + createJSON(parameters)))}}"
+  },
+  "body": {
+    "{{...}}": "{{pick(parameters, 'label', 'call_objects', 'schedule', 'dedupe', 'test_mode')}}",
+    "global": {
+      "{{...}}": "{{pick(parameters, 'task', 'pathway_id', 'pathway_version', 'from', 'voice', 'first_sentence', 'max_duration', 'record', 'guard_rails', 'voicemail')}}",
+      "request_data": "{{toCollection(parameters.request_data, 'key', 'value')}}",
+      "analysis_schema": "{{toCollection(parameters.analysis_schema, 'key', 'value')}}",
+      "consent_attestation": "{{parameters.consent_attestation}}"
+    }
+  },
+  "response": {
+    "output": "{{body}}"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "url": "/v1/calls/{{payload.call_id}}",
+  "method": "GET",
+  "response": {
+    "output": {
+      "event_id": "{{payload.id}}",
+      "event_type": "{{payload.type}}",
+      "event_created_at": "{{payload.created_at}}",
+      "call": "{{omit(body, 'transcripts', 'concatenated_transcript', 'pathway_logs')}}"
+    }
+  }
+}

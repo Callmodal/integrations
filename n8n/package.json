@@ -1,0 +1,56 @@
+{
+  "name": "@callmodal/n8n-nodes-callmodal",
+  "version": "1.0.0",
+  "description": "n8n nodes for CallModal: place AI phone calls, send texts, run batches and react to call events",
+  "license": "MIT",
+  "homepage": "https://docs.callmodal.com",
+  "keywords": [
+    "n8n-community-node-package",
+    "callmodal",
+    "voice-ai",
+    "phone-calls",
+    "sms"
+  ],
+  "author": {
+    "name": "CallModal",
+    "email": "support@callmodal.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Callmodal/integrations.git",
+    "directory": "n8n"
+  },
+  "scripts": {
+    "build": "n8n-node build",
+    "dev": "n8n-node dev",
+    "lint": "n8n-node lint",
+    "typecheck": "tsc --noEmit -p .",
+    "test": "vitest run"
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "strict": true,
+    "credentials": [
+      "dist/credentials/CallModalApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/CallModal/CallModal.node.js",
+      "dist/nodes/CallModalTrigger/CallModalTrigger.node.js",
+      "dist/nodes/CallModalPollingTrigger/CallModalPollingTrigger.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@n8n/node-cli": "1.7.3",
+    "eslint": "9.32.0",
+    "n8n-workflow": "3.7.2",
+    "prettier": "3.6.2",
+    "typescript": "5.9.2",
+    "vitest": "^3.2.0"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  }
+}

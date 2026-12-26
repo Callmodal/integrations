@@ -1,0 +1,22 @@
+[
+  {
+    "name": "message_id",
+    "type": "text",
+    "label": "Message ID"
+  },
+  {
+    "name": "conversation_id",
+    "type": "text",
+    "label": "Conversation ID"
+  },
+  {
+    "name": "status",
+    "type": "text",
+    "label": "Status"
+  },
+  {
+    "name": "segments",
+    "type": "uinteger",
+    "label": "Segments"
+  }
+]

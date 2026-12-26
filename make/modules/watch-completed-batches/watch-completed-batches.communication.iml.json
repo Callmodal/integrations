@@ -1,0 +1,12 @@
+{
+  "url": "/v2/batches/{{payload.batch_id}}",
+  "method": "GET",
+  "response": {
+    "output": {
+      "event_id": "{{payload.id}}",
+      "event_type": "{{payload.type}}",
+      "event_created_at": "{{payload.created_at}}",
+      "batch": "{{omit(body, 'global', 'schedule', 'status_webhook', 'analysis')}}"
+    }
+  }
+}

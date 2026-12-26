@@ -1,0 +1,7 @@
+{
+  "url": "/v1/calls/{{encodeURL(parameters.call_id)}}/transcript",
+  "method": "GET",
+  "response": {
+    "output": "{{omit(body, 'status')}}"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "url": "/v1/pathway",
+  "method": "GET",
+  "qs": {
+    "limit": 100
+  },
+  "pagination": {
+    "qs": {
+      "cursor": "{{body.next_cursor}}"
+    },
+    "condition": "{{length(body.next_cursor) > 0}}"
+  },
+  "response": {
+    "limit": 1000,
+    "iterate": "{{body.pathways}}",
+    "output": {
+      "label": "{{item.name}}",
+      "value": "{{item.pathway_id}}"
+    }
+  }
+}

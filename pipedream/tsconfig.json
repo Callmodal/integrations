@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": true,
+    "noEmit": true,
+    "strict": true,
+    "noImplicitAny": false,
+    "noImplicitThis": false,
+    "useUnknownInCatchVariables": false,
+    "target": "es2023",
+    "module": "node16",
+    "moduleResolution": "node16",
+    "skipLibCheck": true,
+    "types": ["node"]
+  },
+  "include": ["callmodal.app.mjs", "common", "sources", "actions"]
+}

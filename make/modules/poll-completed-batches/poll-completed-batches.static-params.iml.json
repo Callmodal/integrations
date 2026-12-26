@@ -1,0 +1,9 @@
+[
+  {
+    "name": "limit",
+    "type": "uinteger",
+    "label": "Limit",
+    "help": "The most records to process in one run.",
+    "default": 10
+  }
+]

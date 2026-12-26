@@ -1,0 +1,257 @@
+{
+  "description": "Every CallModal API call the connectors in this directory make. validate_operations.py checks it against openapi/openapi.json, and every connector's tests check the requests they send against it.",
+  "operations": {
+    "me_get": { "method": "GET", "path": "/v1/me", "scope": "org:read" },
+    "webhook_endpoint_create": {
+      "method": "POST",
+      "path": "/v1/webhooks/endpoints",
+      "scope": "webhooks:write",
+      "body": ["url", "description", "event_types"]
+    },
+    "webhook_endpoint_list": {
+      "method": "GET",
+      "path": "/v1/webhooks/endpoints",
+      "scope": "webhooks:read"
+    },
+    "webhook_endpoint_delete": {
+      "method": "DELETE",
+      "path": "/v1/webhooks/endpoints/{endpoint_id}",
+      "scope": "webhooks:write"
+    },
+    "call_send": {
+      "method": "POST",
+      "path": "/v1/calls",
+      "scope": "calls:write",
+      "idempotency_key": true,
+      "body": [
+        "phone_number",
+        "task",
+        "pathway_id",
+        "pathway_version",
+        "start_node_id",
+        "persona_id",
+        "agent_id",
+        "from",
+        "voice",
+        "language",
+        "first_sentence",
+        "wait_for_greeting",
+        "max_duration",
+        "record",
+        "guard_rails",
+        "voicemail",
+        "transfer_phone_number",
+        "start_time",
+        "timezone",
+        "request_data",
+        "metadata",
+        "external_id",
+        "analysis_schema",
+        "summary_prompt",
+        "dispositions",
+        "memory_enabled",
+        "test_mode"
+      ],
+      "nested": { "voicemail": ["action", "message"], "guard_rails": ["type"] }
+    },
+    "call_list": {
+      "method": "GET",
+      "path": "/v1/calls",
+      "scope": "calls:read",
+      "query": [
+        "to_number",
+        "from_number",
+        "completed",
+        "inbound",
+        "answered_by",
+        "limit",
+        "cursor"
+      ]
+    },
+    "call_get": { "method": "GET", "path": "/v1/calls/{call_id}", "scope": "calls:read" },
+    "call_stop": {
+      "method": "POST",
+      "path": "/v1/calls/{call_id}/stop",
+      "scope": "calls:write"
+    },
+    "call_transcript": {
+      "method": "GET",
+      "path": "/v1/calls/{call_id}/transcript",
+      "scope": "calls:read"
+    },
+    "sms_send": {
+      "method": "POST",
+      "path": "/v1/sms/send",
+      "scope": "sms:write",
+      "idempotency_key": true,
+      "body": [
+        "user_number",
+        "agent_number",
+        "agent_message",
+        "generate_first_message",
+        "objective",
+        "pathway_id",
+        "media_urls",
+        "channel",
+        "new_conversation",
+        "request_data",
+        "metadata"
+      ]
+    },
+    "sms_conversation_list": {
+      "method": "GET",
+      "path": "/v1/sms/conversations",
+      "scope": "sms:read",
+      "query": ["channel", "limit", "cursor"]
+    },
+    "sms_conversation_get": {
+      "method": "GET",
+      "path": "/v1/sms/conversations/{conversation_id}",
+      "scope": "sms:read"
+    },
+    "sms_message_list": {
+      "method": "GET",
+      "path": "/v1/sms/conversations/{conversation_id}/messages",
+      "scope": "sms:read",
+      "query": ["limit", "cursor"]
+    },
+    "batch_create": {
+      "method": "POST",
+      "path": "/v2/batches/create",
+      "scope": "batches:write",
+      "idempotency_key": true,
+      "body": ["label", "global", "call_objects", "schedule", "dedupe", "test_mode"],
+      "nested": {
+        "schedule": [
+          "start_at",
+          "end_at",
+          "timezone_mode",
+          "timezone",
+          "windows",
+          "max_concurrency",
+          "calls_per_minute",
+          "respect_holidays"
+        ]
+      },
+      "send_call_fields": {
+        "global": [
+          "task",
+          "pathway_id",
+          "pathway_version",
+          "from",
+          "voice",
+          "first_sentence",
+          "max_duration",
+          "record",
+          "guard_rails",
+          "voicemail",
+          "request_data",
+          "analysis_schema"
+        ],
+        "call_objects": ["phone_number", "external_id", "request_data"]
+      },
+      "undeclared_fields": {
+        "global.consent_attestation": "The API requires it in `global` unless the organization turned the setting off (apps/docs/docs/guides/batches.md, Consent attestation), but openapi.json types `global` as a free-form object."
+      }
+    },
+    "batch_list": {
+      "method": "GET",
+      "path": "/v2/batches/list",
+      "scope": "batches:read",
+      "query": ["take", "cursor"]
+    },
+    "batch_get": {
+      "method": "GET",
+      "path": "/v2/batches/{batch_id}",
+      "scope": "batches:read"
+    },
+    "dnc_create": {
+      "method": "POST",
+      "path": "/v1/dnc",
+      "scope": "compliance:write",
+      "idempotency_key": true,
+      "body": ["phone_number", "reason", "expires_at"]
+    },
+    "dnc_list": {
+      "method": "GET",
+      "path": "/v1/dnc",
+      "scope": "compliance:read",
+      "query": ["phone", "limit"]
+    },
+    "memory_create": {
+      "method": "POST",
+      "path": "/v1/memory",
+      "scope": "memory:write",
+      "idempotency_key": true,
+      "body": ["phone_number", "email", "external_id", "name", "persona_id"]
+    },
+    "memory_facts": {
+      "method": "POST",
+      "path": "/v1/memory/{memory_id}/facts",
+      "scope": "memory:write",
+      "idempotency_key": true,
+      "body": ["set"]
+    },
+    "memory_open_items": {
+      "method": "POST",
+      "path": "/v1/memory/{memory_id}/open_items",
+      "scope": "memory:write",
+      "idempotency_key": true,
+      "body": ["add"],
+      "nested": { "add": ["text", "due_at"] }
+    },
+    "memory_summary": {
+      "method": "POST",
+      "path": "/v1/memory/{memory_id}/summary",
+      "scope": "memory:write",
+      "idempotency_key": true,
+      "body": ["summary"]
+    },
+    "memory_get": {
+      "method": "GET",
+      "path": "/v1/memory/{memory_id}",
+      "scope": "memory:read"
+    },
+    "pathway_list": {
+      "method": "GET",
+      "path": "/v1/pathway",
+      "scope": "pathways:read",
+      "query": ["limit", "cursor"]
+    },
+    "number_list": {
+      "method": "GET",
+      "path": "/v1/inbound",
+      "scope": "numbers:read",
+      "query": ["limit", "capability"]
+    }
+  },
+  "triggers": {
+    "call_completed": {
+      "event_type": "call.completed",
+      "lookup": "call_get",
+      "polling": "call_list"
+    },
+    "call_analyzed": { "event_type": "call.analysis_ready", "lookup": "call_get" },
+    "inbound_call_started": { "event_type": "call.started", "lookup": "call_get" },
+    "voicemail_left": { "event_type": "call.voicemail", "lookup": "call_get" },
+    "sms_received": { "event_type": "sms.received", "lookup": "sms_conversation_get" },
+    "batch_completed": {
+      "event_type": "batch.completed",
+      "lookup": "batch_get",
+      "polling": "batch_list"
+    }
+  },
+  "actions": {
+    "send_call": ["call_send"],
+    "send_sms": ["sms_send"],
+    "create_batch": ["batch_create"],
+    "stop_call": ["call_stop"],
+    "add_to_dnc": ["dnc_create"],
+    "upsert_memory": ["memory_create", "memory_facts", "memory_open_items", "memory_summary"]
+  },
+  "searches": {
+    "get_call": ["call_get"],
+    "find_calls_by_phone": ["call_list"],
+    "get_transcript": ["call_transcript"]
+  }
+}

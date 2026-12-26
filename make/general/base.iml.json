@@ -1,0 +1,34 @@
+{
+  "baseUrl": "https://api.callmodal.com",
+  "headers": {
+    "authorization": "Bearer {{connection.apiKey}}"
+  },
+  "response": {
+    "error": {
+      "message": "[{{statusCode}}] {{body.errors[1].error}}: {{body.errors[1].message}} (request {{body.request_id}})",
+      "400": {
+        "message": "[{{statusCode}}] {{body.errors[1].error}}: {{body.errors[1].message}} (request {{body.request_id}})",
+        "type": "DataError"
+      },
+      "401": {
+        "message": "[{{statusCode}}] {{body.errors[1].error}}: {{body.errors[1].message}} (request {{body.request_id}})",
+        "type": "InvalidAccessTokenError"
+      },
+      "403": {
+        "message": "[{{statusCode}}] {{body.errors[1].error}}: {{body.errors[1].message}} (request {{body.request_id}})",
+        "type": "{{if(body.errors[1].error = 'NUMBER_BLOCKED', 'DataError', 'RuntimeError')}}"
+      },
+      "409": {
+        "message": "[{{statusCode}}] {{body.errors[1].error}}: {{body.errors[1].message}} (request {{body.request_id}})",
+        "type": "DuplicateDataError"
+      },
+      "429": {
+        "message": "[{{statusCode}}] {{body.errors[1].error}}: {{body.errors[1].message}} (request {{body.request_id}})",
+        "type": "{{if(body.errors[1].error = 'RATE_LIMITED' || body.errors[1].error = 'SAME_NUMBER_TOO_SOON' || body.errors[1].error = 'CONCURRENCY_CAP_REACHED', 'RateLimitError', 'DataError')}}"
+      }
+    }
+  },
+  "log": {
+    "sanitize": ["request.headers.authorization"]
+  }
+}

@@ -1,0 +1,28 @@
+[
+  {
+    "name": "phone_number",
+    "type": "text",
+    "label": "Phone Number",
+    "help": "In E.164 form, or 10 digits for a US number.",
+    "required": true
+  },
+  {
+    "name": "reason",
+    "type": "text",
+    "label": "Reason",
+    "help": "Up to 500 characters."
+  },
+  {
+    "name": "expires_at",
+    "type": "date",
+    "label": "Expires At",
+    "help": "Empty blocks the number for good. A number that is already listed ends in a duplicate data error; its existing entry and expiry stay."
+  },
+  {
+    "name": "idempotency_key",
+    "type": "text",
+    "label": "Idempotency Key",
+    "help": "A value unique to this event, such as a record ID, up to 240 characters. If the module runs again within 24 hours with the same key and input, CallModal returns the first result instead of doing it twice. Empty makes every run a new request.",
+    "advanced": true
+  }
+]

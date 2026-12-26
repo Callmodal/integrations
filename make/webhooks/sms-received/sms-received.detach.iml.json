@@ -1,0 +1,15 @@
+{
+  "url": "https://api.callmodal.com/v1/webhooks/endpoints/{{webhook.externalHookId}}",
+  "method": "DELETE",
+  "headers": {
+    "authorization": "Bearer {{connection.apiKey}}"
+  },
+  "response": {
+    "error": {
+      "message": "[{{statusCode}}] {{body.errors[1].error}}: {{body.errors[1].message}} (request {{body.request_id}})"
+    }
+  },
+  "log": {
+    "sanitize": ["request.headers.authorization"]
+  }
+}

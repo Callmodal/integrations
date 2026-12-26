@@ -1,0 +1,58 @@
+[
+  {
+    "temp": {
+      "key": "{{ifempty(parameters.idempotency_key, 'make-' + sha256(toString(now) + createJSON(parameters)))}}"
+    },
+    "url": "/v1/memory",
+    "method": "POST",
+    "headers": {
+      "idempotency-key": "{{temp.key + ':memory'}}"
+    },
+    "body": "{{pick(parameters, 'phone_number', 'email', 'external_id', 'name', 'persona_id')}}",
+    "response": {
+      "temp": {
+        "memory_id": "{{body.data.id}}"
+      }
+    }
+  },
+  {
+    "url": "/v1/memory/{{temp.memory_id}}/facts",
+    "method": "POST",
+    "headers": {
+      "idempotency-key": "{{temp.key + ':facts'}}"
+    },
+    "body": {
+      "set": "{{toCollection(parameters.facts, 'key', 'value')}}"
+    },
+    "condition": "{{length(parameters.facts) > 0}}"
+  },
+  {
+    "url": "/v1/memory/{{temp.memory_id}}/open_items",
+    "method": "POST",
+    "headers": {
+      "idempotency-key": "{{temp.key + ':open_items'}}"
+    },
+    "body": {
+      "add": "{{parameters.open_items}}"
+    },
+    "condition": "{{length(parameters.open_items) > 0}}"
+  },
+  {
+    "url": "/v1/memory/{{temp.memory_id}}/summary",
+    "method": "POST",
+    "headers": {
+      "idempotency-key": "{{temp.key + ':summary'}}"
+    },
+    "body": {
+      "summary": "{{parameters.summary}}"
+    },
+    "condition": "{{length(parameters.summary) > 0}}"
+  },
+  {
+    "url": "/v1/memory/{{temp.memory_id}}",
+    "method": "GET",
+    "response": {
+      "output": "{{body.data}}"
+    }
+  }
+]

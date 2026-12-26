@@ -1,0 +1,4 @@
+{
+  "condition": "{{body.type = 'call.voicemail' && body.data.test != true && (body.data.data.action = 'leave_message' || body.data.data.action = 'leave_message_and_sms')}}",
+  "output": "{{body}}"
+}

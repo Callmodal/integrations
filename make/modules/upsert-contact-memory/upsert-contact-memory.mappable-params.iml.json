@@ -1,0 +1,83 @@
+[
+  {
+    "name": "phone_number",
+    "type": "text",
+    "label": "Phone Number",
+    "help": "At least one of phone number, email or external ID is needed."
+  },
+  {
+    "name": "email",
+    "type": "email",
+    "label": "Email"
+  },
+  {
+    "name": "external_id",
+    "type": "text",
+    "label": "External ID"
+  },
+  {
+    "name": "name",
+    "type": "text",
+    "label": "Name",
+    "help": "Stored only when the contact has no name yet."
+  },
+  {
+    "name": "facts",
+    "type": "array",
+    "label": "Facts",
+    "help": "An existing fact with the same name is replaced. Agents use memory only on calls where it is turned on.",
+    "spec": [
+      {
+        "name": "key",
+        "type": "text",
+        "label": "Name"
+      },
+      {
+        "name": "value",
+        "type": "text",
+        "label": "Value"
+      }
+    ]
+  },
+  {
+    "name": "open_items",
+    "type": "array",
+    "label": "Open Items",
+    "help": "Promised follow-ups to add.",
+    "spec": [
+      {
+        "name": "text",
+        "type": "text",
+        "label": "Text",
+        "help": "Up to 500 characters.",
+        "required": true
+      },
+      {
+        "name": "due_at",
+        "type": "date",
+        "label": "Due At"
+      }
+    ]
+  },
+  {
+    "name": "summary",
+    "type": "text",
+    "label": "Summary",
+    "help": "Replaces the whole summary, cut to 120 words. Empty leaves it as it is.",
+    "multiline": true
+  },
+  {
+    "name": "persona_id",
+    "type": "text",
+    "label": "Persona ID",
+    "help": "Empty uses the memory shared by all agents.",
+    "advanced": true
+  },
+  {
+    "name": "idempotency_key",
+    "type": "text",
+    "label": "Idempotency Key",
+    "help": "A value unique to this event, such as a record ID, up to 240 characters. If the module runs again within 24 hours with the same key and input, CallModal returns the first result instead of doing it twice. Empty makes every run a new request.",
+    "advanced": true
+  }
+]

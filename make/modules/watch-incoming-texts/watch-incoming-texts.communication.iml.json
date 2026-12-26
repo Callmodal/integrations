@@ -1,0 +1,18 @@
+{
+  "url": "/v1/sms/conversations/{{payload.conversation_id}}",
+  "method": "GET",
+  "response": {
+    "output": {
+      "event_id": "{{payload.id}}",
+      "event_type": "{{payload.type}}",
+      "event_created_at": "{{payload.created_at}}",
+      "message_id": "{{payload.data.message_id}}",
+      "conversation_id": "{{body.data.id}}",
+      "from": "{{body.data.user_number}}",
+      "to": "{{body.data.agent_number}}",
+      "body": "{{if(body.data.last_message.id = payload.data.message_id, body.data.last_message.body, '')}}",
+      "body_available": "{{body.data.last_message.id = payload.data.message_id}}",
+      "metadata": "{{body.data.metadata}}"
+    }
+  }
+}

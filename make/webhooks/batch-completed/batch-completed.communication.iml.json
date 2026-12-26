@@ -1,0 +1,4 @@
+{
+  "condition": "{{body.type = 'batch.completed' && body.data.test != true}}",
+  "output": "{{body}}"
+}

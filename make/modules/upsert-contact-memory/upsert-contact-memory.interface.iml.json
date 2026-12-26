@@ -1,0 +1,37 @@
+[
+  {
+    "name": "id",
+    "type": "text",
+    "label": "Memory ID"
+  },
+  {
+    "name": "contact",
+    "type": "collection",
+    "label": "Contact"
+  },
+  {
+    "name": "enabled",
+    "type": "boolean",
+    "label": "Enabled"
+  },
+  {
+    "name": "summary",
+    "type": "text",
+    "label": "Summary"
+  },
+  {
+    "name": "facts",
+    "type": "collection",
+    "label": "Facts"
+  },
+  {
+    "name": "open_items",
+    "type": "array",
+    "label": "Open Items"
+  },
+  {
+    "name": "updated_at",
+    "type": "date",
+    "label": "Updated At"
+  }
+]

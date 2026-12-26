@@ -1,0 +1,15 @@
+{
+  "url": "/v1/inbound",
+  "method": "GET",
+  "qs": {
+    "limit": 1000
+  },
+  "response": {
+    "limit": 1000,
+    "iterate": "{{body.inbound_numbers}}",
+    "output": {
+      "label": "{{ifempty(item.label, 'Number')}} ({{item.phone_number}})",
+      "value": "{{item.phone_number}}"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "@pipedream/callmodal",
+  "version": "0.0.1",
+  "description": "Pipedream CallModal Components",
+  "main": "callmodal.app.mjs",
+  "keywords": [
+    "pipedream",
+    "callmodal"
+  ],
+  "homepage": "https://pipedream.com/apps/callmodal",
+  "author": "CallModal <support@callmodal.com>",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@pipedream/platform": "^3.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "nock": "^14.0.0",
+    "typescript": "^5.9.2"
+  }
+}

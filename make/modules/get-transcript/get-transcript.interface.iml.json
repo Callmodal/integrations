@@ -1,0 +1,49 @@
+[
+  {
+    "name": "call_id",
+    "type": "text",
+    "label": "Call ID"
+  },
+  {
+    "name": "concatenated_transcript",
+    "type": "text",
+    "label": "Transcript"
+  },
+  {
+    "name": "transcripts",
+    "type": "array",
+    "label": "Turns",
+    "spec": [
+      {
+        "name": "id",
+        "type": "uinteger",
+        "label": "Turn"
+      },
+      {
+        "name": "user",
+        "type": "text",
+        "label": "Speaker"
+      },
+      {
+        "name": "text",
+        "type": "text",
+        "label": "Text"
+      },
+      {
+        "name": "start_ms",
+        "type": "uinteger",
+        "label": "Start (ms)"
+      },
+      {
+        "name": "end_ms",
+        "type": "uinteger",
+        "label": "End (ms)"
+      },
+      {
+        "name": "interrupted",
+        "type": "boolean",
+        "label": "Interrupted"
+      }
+    ]
+  }
+]

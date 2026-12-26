@@ -1,0 +1,4 @@
+{
+  "condition": "{{body.type = 'call.analysis_ready' && body.data.test != true}}",
+  "output": "{{body}}"
+}

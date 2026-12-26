@@ -1,0 +1,16 @@
+{
+  "url": "/v1/calls",
+  "method": "GET",
+  "qs": {
+    "completed": true,
+    "limit": 100
+  },
+  "response": {
+    "limit": 100,
+    "iterate": "{{body.calls}}",
+    "output": {
+      "label": "{{item.to}} ({{item.status}})",
+      "date": "{{ifempty(item.end_at, item.created_at)}}"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "url": "https://api.callmodal.com/v1/webhooks/endpoints",
+  "method": "POST",
+  "headers": {
+    "authorization": "Bearer {{connection.apiKey}}"
+  },
+  "body": {
+    "url": "{{webhook.url}}",
+    "description": "Make: Watch Inbound Calls",
+    "event_types": ["call.started"]
+  },
+  "response": {
+    "error": {
+      "message": "[{{statusCode}}] {{body.errors[1].error}}: {{body.errors[1].message}} (request {{body.request_id}})"
+    },
+    "data": {
+      "externalHookId": "{{body.data.id}}"
+    }
+  },
+  "log": {
+    "sanitize": ["request.headers.authorization"]
+  }
+}

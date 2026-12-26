@@ -1,0 +1,79 @@
+[
+  {
+    "name": "event_id",
+    "type": "text",
+    "label": "Event ID"
+  },
+  {
+    "name": "event_type",
+    "type": "text",
+    "label": "Event Type"
+  },
+  {
+    "name": "event_created_at",
+    "type": "date",
+    "label": "Event Time"
+  },
+  {
+    "name": "batch",
+    "type": "collection",
+    "label": "Batch",
+    "spec": [
+      {
+        "name": "batch_id",
+        "type": "text",
+        "label": "Batch ID"
+      },
+      {
+        "name": "label",
+        "type": "text",
+        "label": "Label"
+      },
+      {
+        "name": "status",
+        "type": "text",
+        "label": "Status"
+      },
+      {
+        "name": "calls_total",
+        "type": "uinteger",
+        "label": "Calls"
+      },
+      {
+        "name": "calls_dispatched",
+        "type": "uinteger",
+        "label": "Dispatched"
+      },
+      {
+        "name": "calls_completed",
+        "type": "uinteger",
+        "label": "Completed"
+      },
+      {
+        "name": "calls_successful",
+        "type": "uinteger",
+        "label": "Successful"
+      },
+      {
+        "name": "calls_failed",
+        "type": "uinteger",
+        "label": "Failed"
+      },
+      {
+        "name": "created_at",
+        "type": "date",
+        "label": "Created At"
+      },
+      {
+        "name": "started_at",
+        "type": "date",
+        "label": "Started At"
+      },
+      {
+        "name": "completed_at",
+        "type": "date",
+        "label": "Completed At"
+      }
+    ]
+  }
+]
