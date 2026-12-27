@@ -151,7 +151,7 @@
         "call_objects": ["phone_number", "external_id", "request_data"]
       },
       "undeclared_fields": {
-        "global.consent_attestation": "The API requires it in `global` unless the organization turned the setting off (apps/docs/docs/guides/batches.md, Consent attestation), but openapi.json types `global` as a free-form object."
+        "global.consent_attestation": "The API requires it in `global` unless the organization turned the setting off (Batches guide of the docs, Consent attestation), but openapi.json types `global` as a free-form object."
       }
     },
     "batch_list": {

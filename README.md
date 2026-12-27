@@ -1,7 +1,10 @@
 # CallModal connectors for automation platforms
 
-Four connectors that let people use CallModal from Zapier, Make, n8n and Pipedream. They call CallModal's public REST
-API and receive its webhooks; nothing in the CallModal services changes for them.
+> **CallModal isn't open for sign-ups yet**, so API keys and calls aren't available. These are early releases.
+> [Join the waitlist](https://callmodal.com/waitlist) and we'll email you when it opens.
+
+Four connectors to place AI phone calls, send texts and react to call events from Zapier, Make, n8n and Pipedream.
+They use CallModal's public REST API and webhooks; nothing in the CallModal services changes for them.
 
 **None of them is published.** No connector has been run against its platform or a live CallModal account yet: they
 are tested with simulated HTTP. What was checked, and how, is in each connector's README.
@@ -33,7 +36,7 @@ Every connector has the same set. The exact paths, scopes and fields are in
 Instant triggers create an organization webhook endpoint (`POST /v1/webhooks/endpoints`) when they are turned on and
 delete it when they are turned off. **An organization has at most 20 endpoints**, and each Zap, source, scenario
 webhook or n8n trigger node uses one. "Call completed" and "Batch completed" therefore also exist as scheduled checks
-that need no endpoint. The other four have no reliable polling form: see the gaps below.
+that need no endpoint. The other four have no reliable polling form.
 
 ### Actions and searches
 
@@ -75,33 +78,23 @@ number dropdowns need `pathways:read` and `numbers:read`.
 ## Check and test
 
 ```bash
-python3 integrations/shared/validate_operations.py    # every path, method and field against openapi/openapi.json
-python3 integrations/shared/build_fixtures.py --check  # sample events against the webhooks reference
+python3 shared/validate_operations.py    # every path, method and field against openapi/openapi.json
 ```
 
-Each connector has its own `npm test`. The tests read `../shared`, so keep the directories side by side.
+The first command ends with `0 problems`. Each connector has its own `npm test`, which needs Node.js 22 or newer and,
+except for Make, `npm install` first. The tests read the `shared` directory, so keep the directories side by side.
 `shared/contract.cjs` checks each mocked request against `operations.json` and is never shipped.
 
-## Gaps in the CallModal API
+## Next
 
-What the connectors wanted and the API does not offer today:
+Open the README of your platform for its setup and how to use it privately (not possible yet on Pipedream). The
+[automation platforms guide](https://docs.callmodal.com/guides/automation-platforms/) lists the API key scopes.
 
-1. **The signing secret is hard to get.** `POST /v1/webhooks/signing-secret/rotate` is the only call that shows it.
-   Creating an endpoint returns no secret, and there is no secret per endpoint, so a user must rotate the
-   organization's secret (and update other receivers within 24 hours) before a connector can verify signatures.
-2. **20 endpoints per organization** is low when every automation uses one.
-3. **Call events carry no phone numbers.** `call.started`, `call.voicemail` and `call.analysis_ready` have no `to`,
-   `from`, so each event costs one more request. Endpoints also cannot filter by direction: a trigger for inbound calls
-   receives every `call.started`.
-4. **`sms.received` has no text.** The event has the message id only, there is no endpoint for one message, and
-   messages are listed oldest first. Conversations are sorted by creation, so new texts cannot be polled.
-5. **Calls cannot be listed by when they finished.** The list is ordered by `created_at` and has no filter on
-   completion time. A scheduled check can miss a call that finishes after 100 newer calls did. List items also lack
-   `analysis` and `variables`.
-6. **A delivery cannot be looked up by event id** (`GET /v1/webhooks/deliveries` has no `event_id` filter), which
-   would let Make read the event as it was sent.
-7. **`consent_attestation` is not in the OpenAPI document** (`global` is a free-form object), and a single call has no
-   such field.
-8. **Adding a number to the do-not-call list is not an upsert.** A listed number answers `409`; making its entry
-   permanent takes a delete and a create.
-9. **`GET /v1/me` needs `org:read`**, so a key with only the scopes an automation uses fails the connection test.
+## Help and contributing
+
+- Documentation: <https://docs.callmodal.com>
+- Questions: open an issue, or write to support@callmodal.com
+- Security: please don't open a public issue; write to security@callmodal.com
+
+This repository is generated from CallModal's platform repository, so a pull request here is applied there and
+arrives with the next sync.

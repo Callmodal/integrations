@@ -1,6 +1,7 @@
 # CallModal for Zapier
 
-A [Zapier Platform CLI](https://docs.zapier.com/integrations/build-cli/overview) app: 6 instant triggers, 2 scheduled
+Place AI phone calls, send texts, run call batches and start Zaps from CallModal call events. This is a
+[Zapier Platform CLI](https://docs.zapier.com/integrations/build-cli/overview) app with 6 instant triggers, 2 scheduled
 triggers, 6 actions and 3 searches. Not published, and not yet pushed to Zapier or run against a live account.
 
 | Triggers | Actions | Searches |
@@ -20,8 +21,9 @@ npm run typecheck
 npm run validate     # structure only: `zapier-platform validate --without-style`
 ```
 
-`validate` without `--without-style` also asks Zapier's server for style checks. Requests go to
-`https://api.callmodal.com`; set `CALLMODAL_BASE_URL` in the app's environment to use another address.
+All of these should finish without errors. `validate` without `--without-style` also asks Zapier's server for style
+checks. Requests go to `https://api.callmodal.com`; set `CALLMODAL_BASE_URL` in the app's environment to use another
+address.
 
 ## Things to know
 
@@ -47,18 +49,10 @@ The owner of a Zapier account can run `zapier-platform login`, `zapier-platform 
 `zapier-platform push`, then invite people by email or link from the Sharing tab. An accepted link cannot be revoked.
 Zapier's pages disagree on the email invite limit (100 and 200).
 
-## Publish: what the owner must supply
+## Before it is listed
 
-- A Zapier account that belongs to the company, with an admin whose email uses CallModal's domain.
-- CallModal launched publicly, its API documented publicly, and production endpoints only.
-- A logo: square transparent PNG, at least 512 × 512 pixels, without text.
-- The listing: a name, a description that starts with "CallModal is a", a homepage that is the marketing site.
-- A test account for `integration-testing@zapier.com` that does not expire and has every feature enabled.
-- A live Zap with a successful run in its history for every trigger, action and search. **Calls and texts in those
-  Zaps are real**: use your own numbers.
-- `npx zapier-platform validate` without `--without-style`, then the review in the Zapier developer platform.
-
-Zapier's requirements rule out spam functionality, so be ready to explain how users collect consent.
+The app is not in Zapier's directory. It first needs CallModal to be open to the public, the company's listing
+details, a test account and live Zaps with real calls and texts, and Zapier's review.
 
 ## Documentation relied on
 

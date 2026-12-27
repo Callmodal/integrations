@@ -1,5 +1,5 @@
 {
-  "source": "apps/docs/docs/guides/webhooks.md, Verify signatures",
+  "source": "Webhooks guide of the docs, Verify signatures",
   "secret": "whsec_test",
   "timestamp": 1700000000,
   "body": "{\"a\":1}",

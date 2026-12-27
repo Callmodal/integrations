@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Check every CallModal API call of the connectors against openapi/openapi.json.
 
-    python3 integrations/shared/validate_operations.py
+    python3 shared/validate_operations.py
 
 1. `operations.json`: each method, path, scope, query parameter, body field and nested field exists in the
    document, no required body field is missing, and each trigger names a real event type.
 2. The connectors' sources: every `/v1/...` or `/v2/...` string is a path of `operations.json`.
 3. The Make app's JSON: the method, path, query and body keys of every request are those of `operations.json`.
-4. The sample events are up to date with the webhooks reference, and Zapier ships them unchanged.
+4. Zapier ships the sample events unchanged.
 
 The connectors' own tests check the requests they really send against the same `operations.json`. Needs only
 the standard library; Python 3.10 or newer. Exit code 1 when anything is wrong.
@@ -22,11 +22,10 @@ from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
 
-import build_fixtures
-
 HERE = Path(__file__).resolve().parent
 INTEGRATIONS = HERE.parent
-OPENAPI = INTEGRATIONS.parent / "openapi" / "openapi.json"
+EVENTS = HERE / "fixtures" / "events.json"
+OPENAPI = next(path for parent in HERE.parents if (path := parent / "openapi" / "openapi.json").is_file())
 SOURCE_SUFFIXES = {".js", ".mjs", ".ts"}
 SKIPPED_DIRS = {"node_modules", "dist", "build", "test"}
 PATH_LITERAL = re.compile(r"""["'`](/v[12]/[^"'`]*)["'`]""")
@@ -163,8 +162,7 @@ class Checker:
                     self.check_make_request(str(file.relative_to(INTEGRATIONS)), spec)
 
     def check_fixtures(self) -> None:
-        events = json.loads(build_fixtures.TARGET.read_text(encoding="utf-8"))
-        self.expect(events == build_fixtures.build(), "fixtures/events.json is out of date")
+        events = json.loads(EVENTS.read_text(encoding="utf-8"))
         shipped = INTEGRATIONS / "zapier" / "lib" / "sample-events.json"
         self.expect(
             json.loads(shipped.read_text(encoding="utf-8")) == events,

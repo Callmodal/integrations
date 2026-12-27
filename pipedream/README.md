@@ -35,7 +35,8 @@ npm test             # simulated HTTP, no account needed
 npm run typecheck
 ```
 
-`test-event.mjs` next to each source is its sample event; the tests check that the source emits exactly that.
+Both commands should finish without errors. `test-event.mjs` next to each source is its sample event; the tests check
+that the source emits exactly that.
 
 ## Use it privately
 
@@ -43,17 +44,10 @@ Not possible today. A component's `app` must be the slug of an app Pipedream has
 one. Once it is, `pd dev sources/<name>/<name>.mjs` runs a source and `pd publish actions/<name>/<name>.mjs` publishes
 an action to your own account. Until then, call the REST API from an HTTP or code step.
 
-## Publish: what the owner must supply
+## Before it is listed
 
-1. Ask Pipedream to integrate the app (an issue in the
-   [registry repository](https://github.com/PipedreamHQ/pipedream)): name, logo, description, API documentation, key
-   authentication with two fields and `GET https://api.callmodal.com/v1/me` as the test request.
-2. The fields must be named `api_key` (required) and `webhook_signing_secret` (optional). Pipedream defines them, so
-   if it picks other names, change `request` and `webhookSecret` in `callmodal.app.mjs`.
-3. A test account for Pipedream.
-4. A pull request that puts this directory in `components/callmodal/`, without `test/`, `tsconfig.json`, and the
-   `private`, `scripts` and `devDependencies` entries of `package.json`, formatted with that repository's ESLint rules
-   (not run here).
+The components are not in Pipedream's registry. Pipedream first has to add CallModal as an app, and then accept a
+pull request with these components, tried against a test account.
 
 ## Documentation relied on
 

@@ -50,23 +50,18 @@ npm run build        # writes dist/
 npm run dev          # starts a local n8n with these nodes
 ```
 
+The tests, type check and lint should finish without errors.
+
 ## Use it privately
 
 On a self-hosted n8n, build the package and put `dist/` in a directory that `N8N_CUSTOM_EXTENSIONS` points to, as in
 [Install private nodes](https://docs.n8n.io/connect/create-nodes/deploy-your-node/install-private-nodes). That page
 says nothing about n8n Cloud, so do not count on it there.
 
-## Publish: what the owner must supply
+## Before it is listed
 
-- The `@callmodal` scope on npm, or another package name (`n8n-nodes-callmodal`). The name is also in the three
-  `*.node.json` files.
-- A **public** GitHub repository that matches `repository` in `package.json`; the author must match on npm and GitHub.
-- An MIT `LICENSE.md`, once the owner agrees to publish under MIT.
-- A GitHub Actions workflow that publishes with npm provenance: n8n accepts verified nodes only that way since
-  May 1, 2026. The `n8n-node` template has a `publish.yml`. None is included here.
-- A run of `npx @n8n/scan-community-package @callmodal/n8n-nodes-callmodal` after publishing.
-- Submission in the [n8n Creator Portal](https://creators.n8n.io/nodes) with a company email. Review takes up to four
-  weeks.
+The package is not on npm or listed as a verified n8n node. That still needs a public release to npm from GitHub
+Actions with provenance, under a license and name the company confirms, and then n8n's review.
 
 ## Documentation relied on
 

@@ -1,6 +1,7 @@
 # CallModal for Make
 
-A [Make custom app](https://developers.make.com/custom-apps-documentation) as a local project of the Make Apps SDK
+Place AI phone calls, send texts, run call batches and start Make scenarios from CallModal call events. This is a
+[Make custom app](https://developers.make.com/custom-apps-documentation), kept as a local project of the Make Apps SDK
 (the Visual Studio Code extension). Not published, not yet deployed to Make, and not run against a live account.
 
 | Triggers | Actions | Searches | Other |
@@ -27,6 +28,8 @@ Needs Node.js 22 or newer and no packages.
 npm test
 ```
 
+Success is a summary with `fail 0`.
+
 The tests run each request with simulated answers through a small interpreter of the IML used here (`test/iml.mjs`).
 It is not Make's engine. In particular, that Make leaves unset optional fields out of a request body is an assumption
 to check in the first real scenario: if it sends `null`, CallModal rejects some fields.
@@ -42,14 +45,10 @@ to check in the first real scenario: if it sends `null`, CallModal rejects some 
 Publishing the app creates an invite link that anyone can use. It cannot be undone: a published app cannot be deleted
 or made private again.
 
-## Publish: what the owner must supply
+## Before it is listed
 
-- A logo: square PNG, 512 to 2048 pixels, at most 500 kB, and a theme color.
-- Author and company name, a support contact, the homepage, the API documentation and categories.
-- Test scenarios that cover every module, with recent runs, one of which shows an API error. **Calls and texts in them
-  are real**: use your own numbers, and no personal data.
-- The rights and compliance declarations in the review form, which only the owner can make.
-- Then **Prepare for review** in the app's Review tab.
+The app is not listed on Make. It first needs the company's listing details and declarations, test scenarios run
+with real calls and texts, and Make's review.
 
 ## Documentation relied on
 
